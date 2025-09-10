@@ -1,0 +1,108 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign saving = current_variant.compare_at_price | minus: current_variant.price %}
+{%- assign pm = product.metafields -%}
+
+	{% form 'product', product %}
+
+		<div class="pricing-block">
+			
+			<p>Total price</p>
+
+			<div class="price">
+				<span class="init-price" data-price>{{ current_variant.price | money }}</span>
+				<span>inc. vat</span>
+			</div>
+
+			<div class="price-details">
+				<span class="saving">
+					Save <span data-price-saving>{{ saving | money }}</span>
+				</span>
+				<span class="was">
+					Was <span data-price-cap>{{ current_variant.compare_at_price | money }}</span>
+				</span>
+			</div>
+
+		</div>
+
+		<div class="order-usps">
+			{% if ss.enable_bnpl %}
+				{% unless pm.custom.exclude_from_buy_now_pay_later  == true %}
+					<div>
+						{% render 'icon-buynowpaylater' %}
+						<span>Buy Now, Pay Later</span>
+					</div>
+				{% endunless %}
+			{% endif %}
+
+			{% if pm.custom.lead_time != blank %}
+				<div>
+					{% render 'icon-delivery' %}
+					<span>{{pm.custom.lead_time}}</span>
+				</div>
+			{% else %}
+
+				{% if ss.enable_ndd %}
+					{% unless pm.custom.exclude_from_next_day_delivery %}
+						<div>
+							{% render 'icon-delivery' %}
+							<span>Next Day Despatch Available</span>
+						</div>
+					{% endunless %}
+				{% endif %}
+
+			{% endif %}
+
+
+		</div>
+
+		{%- if pm.usp.list != blank or pm.brand.logo != blank -%}
+			<div class="usp-list device-only">
+
+				{%- if pm.usp.list != blank -%}
+					{% for value in pm.usp.list.value %}
+						<p>{{ value | newline_to_br | replace: '<br />', '</p><p>' }}</p>
+					{% endfor %}
+				{%- endif -%}
+
+			</div>
+		{%- endif -%}
+
+		<div class="qty-selection j-qty-selection">
+			<div class="controls">
+				<span data-qty-plus></span>
+				<span data-qty-minus></span>
+			</div>
+			<input type="number" id="quantity" name="quantity" value="1" min="1" readonly>
+		</div>
+  	
+
+
+	<select name="id" id="product-select">
+		{% for variant in product.variants %}
+			<option
+				{% if variant == current_variant %}selected="selected"{% endif %}
+				{% unless variant.available %}disabled="disabled"{% endunless %}
+				data-availability="{{variant.available}}"
+				data-price="{{ variant.price | money }}"
+				data-cap="{{ variant.compare_at_price | money }}" 
+				data-saving="{% if variant.compare_at_price != blank %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}"
+				value="{{ variant.id }}">
+				{{ variant.title }}
+			</option>
+		{% endfor %}
+	</select>
+
+	<button class="button j-pdp-form-submit" type="submit" data-vid="{{ current_variant.id }}">Add to Basket</button>
+
+	{% if ss.enable_bnpl and settings.finance-page-url != blank %}
+        {% assign threshold = settings.finance_limit | times: 100 %}
+        {% if product.price < threshold %}
+    		{% unless pm.custom.exclude_from_buy_now_pay_later == true %}
+    			<div class="finance-note">
+    				<span>Spread the cost of your build from <span class="price-quatered">{{ current_variant.price | divided_by: settings.finance_split_terms | money }}</span> per month view <a href="{{settings.finance-page-url}}"><u>finance options</u></a></span>
+    			</div>
+    		{% endunless %}
+          {% endif %}
+	{% endif %}
+
+{% endform %}

@@ -1,0 +1,386 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "disable_content": true,
+        "font_size": 4,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "section_image_only_wTGyYW": {
+      "type": "section-image-only",
+      "settings": {
+        "enable_container": false,
+        "image": "shopify://shop_images/cod-banner.jpg",
+        "image_m": "shopify://shop_images/cod-banner_bfb1e3f1-cfc8-4ec7-92f0-57c087b4b14e.jpg",
+        "padding-top": 0,
+        "padding-bottom": 0,
+        "padding-top-m": 0,
+        "padding-bottom-m": 0
+      }
+    },
+    "rich_text_qJMAdT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eaNbVi": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 2,
+            "font_size": 4,
+            "title": "Call of Duty GAMING PCS",
+            "color": "#ffffff"
+          }
+        },
+        "heading_c3YdaU": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 3,
+            "font_size": 6,
+            "title": "WIN THE WAR, FRAME BY FRAME!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_iGNji8": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Warzone demands top-tier FPS performance with fast-paced, high-stakes gunplay across massive battlefields.</p>"
+          }
+        },
+        "btn_XzGMQY": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_qBB6fc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_H6Xxt4": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cs-logo_771f9197-b34e-4106-880b-4d82d5d3be66.png",
+            "label": "",
+            "url": "shopify://pages/counter-strike-2"
+          }
+        },
+        "btn_YAmbmX": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/valorant-logo.png",
+            "label": "",
+            "url": "shopify://pages/valorant"
+          }
+        },
+        "btn_KmDLDp": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/minecraft-logo.png",
+            "label": "",
+            "url": "shopify://pages/minecraft"
+          }
+        },
+        "btn_Knccjw": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/gta-logo.png",
+            "label": "",
+            "url": "shopify://pages/gta-v-gta-online"
+          }
+        },
+        "btn_yeezQe": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/apex-logo.png",
+            "label": "",
+            "url": "shopify://pages/apex-legends"
+          }
+        },
+        "btn_mV7yRd": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cyberpunk-logo.png",
+            "label": "",
+            "url": "shopify://pages/cyberpunk-2077"
+          }
+        },
+        "btn_6Htxfe": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        },
+        "btn_dyk4iY": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eaNbVi",
+        "heading_c3YdaU",
+        "richtext_iGNji8",
+        "btn_XzGMQY",
+        "btn_qBB6fc",
+        "btn_H6Xxt4",
+        "btn_YAmbmX",
+        "btn_KmDLDp",
+        "btn_Knccjw",
+        "btn_yeezQe",
+        "btn_mV7yRd",
+        "btn_6Htxfe",
+        "btn_dyk4iY"
+      ],
+      "settings": {
+        "padding-top": 70,
+        "padding-bottom": 80,
+        "padding-top-m": 30,
+        "padding-bottom-m": 40
+      }
+    },
+    "section_spotlight_block_pdMfyt": {
+      "type": "section-spotlight-block",
+      "blocks": {
+        "heading_BH8rzb": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "PRO-LEVEL FPS!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_VqRNEy": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Warzone demands raw power. We build for 144Hz+ gameplay with high frame stability — ideal for fast-paced gunfights and clutch gulag wins.</p>"
+          }
+        },
+        "heading_yRdmwT": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "TACTICAL READINESS!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_bXJ9we": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Slide cancel, armor up, rotate fast. Warzone punishes delay — KryoShift systems are fine-tuned for competitive play and consistent input performance.</p>"
+          }
+        },
+        "heading_DEx38B": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "EASY ON YOUR SYSTEM? NOT QUITE.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_L3dkkt": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>This game is heavy. Low-spec builds won’t cut it. Our rigs are optimised for Warzone’s massive maps, high-res textures, and large memory loads.</p>"
+          }
+        },
+        "heading_LL4hTF": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "DESIGNED FOR COMPETITIVE PLAY.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_aLrPYM": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Every build is GPU-balanced, thermally managed, and performance-tested under pressure. Stay locked in from drop to win.</p>"
+          }
+        },
+        "heading_chmry9": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "STREAM AND MULTITASK WITH CONFIDENCE.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_6nTPHM": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Warzone’s a system hog — but KryoShift PCs handle OBS, Discord, and background apps without tanking performance mid-match.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BH8rzb",
+        "richtext_VqRNEy",
+        "heading_yRdmwT",
+        "richtext_bXJ9we",
+        "heading_DEx38B",
+        "richtext_L3dkkt",
+        "heading_LL4hTF",
+        "richtext_aLrPYM",
+        "heading_chmry9",
+        "richtext_6nTPHM"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/cod-content.jpg",
+        "image-position": "",
+        "padding-top": 0,
+        "padding-bottom": 85,
+        "padding-top-m": 0,
+        "padding-bottom-m": 30
+      }
+    },
+    "section_product_grid_rgPUD9": {
+      "type": "section-product-grid",
+      "blocks": {
+        "product_9EqAYt": {
+          "type": "product",
+          "settings": {
+            "product": "filter-test-3"
+          }
+        },
+        "product_tfE4yp": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-ryzen-7-9800x3d-32gb-2tb-nvidia-5080"
+          }
+        },
+        "product_4fGdb4": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-9950x-64gb-4tb-nvidia-rtx-5090"
+          }
+        }
+      },
+      "block_order": [
+        "product_9EqAYt",
+        "product_tfE4yp",
+        "product_4fGdb4"
+      ],
+      "settings": {
+        "heading_tag": 3,
+        "font_size": 4,
+        "title": "Our recommendations",
+        "block-gap": 10,
+        "button_label": "View this PC",
+        "sub_heading_tag": 6,
+        "sub_font_size": 4,
+        "subtitle": "Can’t find the right PC?",
+        "foot_button_label": "Explore Range",
+        "foot_button_url": "shopify://collections/pre-built-pcs",
+        "padding-top": 0,
+        "padding-bottom": 80,
+        "padding-top-m": 0,
+        "padding-bottom-m": 40
+      }
+    },
+    "image_banner_ykpbXj": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_dhF9A7": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "What’s Your Game?"
+          }
+        },
+        "richtext_rFpHTq": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Select your favourite games to view our recommendations for the best pre-built PC for you. </p>"
+          }
+        },
+        "btn_R9EyDd": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_n74xKw": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_nrwig3": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        },
+        "btn_XKCdGF": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dhF9A7",
+        "richtext_rFpHTq",
+        "btn_R9EyDd",
+        "btn_n74xKw",
+        "btn_nrwig3",
+        "btn_XKCdGF"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/video-bg_cd15308f-2294-4f4b-936d-8d592b9fe544.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 100,
+        "padding-bottom": 100,
+        "padding-top-m": 50,
+        "padding-bottom-m": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_image_only_wTGyYW",
+    "rich_text_qJMAdT",
+    "section_spotlight_block_pdMfyt",
+    "section_product_grid_rgPUD9",
+    "image_banner_ykpbXj"
+  ]
+}

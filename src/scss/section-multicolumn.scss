@@ -1,0 +1,93 @@
+.multi-columns {
+
+	width: 100%;
+
+	.page-width {
+		@media screen and (max-width: 1024px) {
+			padding:0;
+		}
+	}
+
+ 	.section-title {
+ 		margin:0 0 20px 0;
+ 	}
+
+ 	.blocks {
+
+ 		display: flex;
+ 		justify-content: center;
+ 		gap: 30px;
+
+ 		@media screen and (max-width: 1024px) {
+ 			gap: 0;
+ 			@media screen and (max-width: 750px) {
+ 				flex-wrap: wrap;
+ 			}
+ 		}
+
+ 		.block {
+
+ 			display: flex;
+ 			flex: 1;
+ 			gap: 20px;
+ 			padding: 24px 30px;
+ 			border: 1px solid rgba(255,255,255,0.1);
+ 			border-radius: 30px;
+
+ 			@media screen and (max-width: 1024px) {
+ 				text-align: center;
+ 				gap: 0;
+ 				flex-direction: column;
+ 				align-items: center;
+ 				border-radius: 0;
+ 				border-left: none;
+ 				&:last-child {
+ 					border-right: none;
+ 				}
+ 				@media screen and (max-width: 750px) {
+ 					width: 50%;
+ 					padding: 20px;
+ 					flex: unset;
+ 					border-bottom: none;
+ 				}
+ 			}
+
+ 			img {
+ 				width: 22px;
+ 				min-width: 22px;
+ 				height: 22px;
+ 				object-fit: contain;
+ 				@media screen and (max-width: 1024px) {
+ 					margin-bottom: 4px;
+ 					display: block;
+ 				}
+ 			}
+
+ 			div {
+
+ 				.block-title {
+ 					margin:0 0 6px 0;
+ 					font-size: var(--base);
+ 					font-family: var(--font-heading-family);
+ 					@media screen and (max-width: 750px) {
+ 						font-size: var(--xs);
+ 					}
+ 				}
+
+ 				p:not(.block-title){
+ 					margin:0;
+ 					font-size: var(--xs);
+ 					@media screen and (max-width: 750px) {
+ 						font-size: var(--xxxs);
+ 					}
+ 				}
+
+ 			}
+
+ 		}
+
+ 	}
+
+
+
+ }

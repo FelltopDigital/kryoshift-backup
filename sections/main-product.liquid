@@ -1,0 +1,493 @@
+{%- assign ss = section.settings -%}
+{%- assign pm = product.metafields -%}
+{{ 'section-product-template.css' | asset_url | stylesheet_tag }}
+
+<section class="product-template" id="{{section.id}}">
+
+	{%- if ss.enable_breadcrumbs -%}
+
+		<div class="page-breadcrumbs">
+			
+			<div class="page-width">
+				
+				<div class="breadcrumb-flex">
+					<a href="/">
+						{% render 'icon-home' %}
+					</a>
+					{%- if pm.breadcrumb.parent_collection != blank -%}
+						<a href="{{ pm.breadcrumb.parent_collection.value.url }}">{{ pm.breadcrumb.parent_collection.value.title }}</a>
+					{%- endif -%}
+					<a href="#">{{product.title}}</a>
+				</div>
+
+			</div>
+
+		</div>	
+
+	{%- endif -%}
+	
+	<div class="page-width">
+
+		<div class="template-container">
+		
+			<div class="product-main">
+				
+				<div class="featured-image-container">
+					
+					<h1 class="product-title h4">{{ product.title }}</h1>
+
+					<div class="flex">
+						
+						{%- if pm.usp.list != blank or pm.brand.logo != blank -%}
+							<div class="usp-list">
+
+								{%- if pm.usp.list != blank -%}
+									{% for value in pm.usp.list.value %}
+										<p>{{ value | newline_to_br | replace: '<br />', '</p><p>' }}</p>
+									{% endfor %}
+								{%- endif -%}
+
+								{%- if pm.brand.logo != blank -%}
+									<div class="brand-logo">
+										{% render 'image', image: pm.brand.logo.value.logo.value %}
+									</div>
+								{%- endif -%}
+
+							</div>
+						{%- endif -%}
+
+						<div class="media-container">
+							
+							{%- for image in product.images -%}
+
+								<div class="image-block {% if forloop.first %}featured-image{% endif %}" data-image="{{image}}">
+
+									{%- if forloop.first -%}
+										{% render 'image', image: image, lazyload: false %}
+									{%- else -%}
+										{% render 'image', image: image %}
+									{%- endif -%}
+
+								</div>
+
+							{%- endfor -%}
+
+						</div>	
+
+					</div>
+
+				</div>
+
+				{% if product.images.size > 1 %}
+
+					<div class="thumbnail-carousel">
+						<div class="carousel j-thumb-carousel">
+							{%- for image in product.images -%}
+								<div class="item" data-image="{{image}}">
+									{% render 'image', image: image, widths: '120' %}
+								</div>
+							{%- endfor -%}
+						</div>	
+					</div>
+
+				{% endif %}
+
+				<div class="product-tabs">
+					<a href="#" class="active" data-tab="details">Product Details</a>
+					<a href="#" data-tab="specs">Specification</a>
+				</div>
+
+				<div class="tabbed-blocks">
+					
+					<div class="tab active" data-tab="details">
+						
+						<h2 class="tab-title h5">Product Details</h2>
+						
+						<div class="rte">
+							{{ product.description }}
+						</div>
+
+						{%- if pm.benchmarks.games != blank -%}
+
+							<div class="benchmark-block">
+								
+								{% if ss.bm-title != blank %}
+									<h2 class="bm-title h5">{{ ss.bm-title }}</h2>
+								{% endif %}
+
+								{% if ss.bm-overview != blank %}
+									<p class="bm-overview">
+										{{- ss.bm-overview -}}
+									</p>
+								{% endif %}
+
+								{% if ss.bm-subtitle != blank %}
+									<p class="bm-subtitle">
+										{{- ss.bm-subtitle -}}
+									</p>
+								{% endif %}
+
+								<div class="games-flex">
+									
+									{% for game in pm.benchmarks.games.value %}
+
+									<{% if game.game_landing_page != blank %}a href="{{ game.game_landing_page.value.url }}"{% else %}div{% endif %} class="game-card" aria-label="{{ game.title | escape }}">
+										{% if game.image != blank %}
+											<div class="media-block">
+												<img src="{{ game.image | img_url: '600x' }}" alt="{{ game.title | escape }}">
+											</div>
+										{% endif %}
+										<div class="meta">
+											{% if game.fps_2k_ != blank %}
+												<p>
+													<span class="h5">2K</span>
+													<span class="h6">{{game.fps_2k_}}fps</span>
+												</p>
+											{% endif %}
+											{% if game.fps_4k_ != blank %}
+												<p>
+													<span class="h5">4K</span>
+													<span class="h6">{{game.fps_4k_}}fps</span>
+												</p>
+											{% endif %}
+										</div>
+									</{% if game.game_landing_page != blank %}a{% else %}div{% endif %}>
+
+									{% endfor %}
+
+								</div>
+
+							</div>
+
+						{%- endif -%}
+
+					</div>
+
+					<div class="tab" data-tab="specs">
+						
+						<h3 class="tab-title h5">Specification</h3>
+						<div class="rte">
+							<p class="h5">{{ product.title }}</p>
+							
+							<div class="spec-block">
+								
+								{% comment %}<p class="spec-block-title">Parts</p>{% endcomment %}
+
+								{%- for block in section.blocks -%}
+
+									{% assign bs = block.settings %}
+
+									{% if bs.spec != blank %}
+										<div class="spec">
+											{% if bs.title != blank %}
+												<span>{{bs.title}}</span>
+											{% endif %}
+											<span>{{bs.spec}}</span>
+										</div>
+									{% endif %}
+
+									
+								{%- endfor -%}
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+
+			</div> <!-- product-main -->
+
+			<div class="form-controls">
+				{% render 'product-form', product: product, ss: ss %}
+			</div>
+
+
+
+
+		</div> <!-- template-container -->
+
+	</div>
+
+</section>
+
+<script defer>
+
+	document.addEventListener('DOMContentLoaded', function() {
+
+        $(function(){
+
+        	var button = $('#{{section.id}} .j-pdp-form-submit');
+        	var $quantityInput = $('#quantity');
+
+        	$('#{{section.id}} .j-thumb-carousel').slick({
+				infinite: true,
+				slidesToShow: 4,
+				slidesToScroll: 1,
+				dots: false,
+				arrows: true,
+				autoplay: false,
+				vertical: true,
+				verticalSwiping: true,
+				focusOnSelect: true,
+				responsive: [
+				    {
+				      breakpoint: 1024,
+				      settings: {
+				        vertical: false,
+				        slidesToShow: 3,
+				        variableWidth: true,
+				        centerMode: true
+				      }
+				    }
+				]
+			});
+
+			$('#{{section.id}} .j-thumb-carousel').on('afterChange', function(event, slick, currentSlide, nextSlide){
+				var image = $('#{{section.id}} .j-thumb-carousel .slick-current').data('image');
+				console.log(image);
+				$('#{{section.id}} .media-container .image-block[data-image="'+image+'"]').show().siblings().hide();
+
+			});
+
+			$(document).on('click', '#{{section.id}} .product-tabs a', function(e){
+
+				e.preventDefault();
+				var tab = $(this).data('tab');
+				$(this).addClass('active').siblings().removeClass('active');
+				$('#{{section.id}} .tabbed-blocks .tab[data-tab="'+tab+'"]').addClass('active').siblings().removeClass('active');
+
+			});
+
+			{% if product.variants.size > 1 %}
+
+				var selectCallback = function(variant, selector) {
+				}
+
+				new Shopify.OptionSelectors('product-select', {
+					product: {{ product | json }},
+					onVariantSelected: selectCallback,
+					enableHistoryState: true
+				});
+
+				selectCallback();
+
+			{% endif %}
+
+			$(document).on('click', '#{{section.id}} .j-qty-selection .controls span', function() {
+			    var quantity = parseFloat($quantityInput.val()) || 0; // Ensure it's a number
+
+			    if ($(this).data('qty-plus') !== undefined) {
+			        quantity++; // Increase quantity
+			        console.log('increase qty');
+			    } else {
+			        if (quantity > 1) {
+			            quantity--; // Decrease quantity (but not below 0)
+			            console.log('decrease qty');
+			        }
+			    }
+
+			    $quantityInput.val(quantity); // Update input value
+			});
+
+			$(document).on('change', '#{{section.id}} .single-option-selector', function(){
+
+				var _this = $('#{{section.id}} #product-select option:selected');
+				var available = _this.data('availability');
+				var price = _this.data('price');
+				var cap = _this.data('cap');
+				var saving = _this.data('saving');
+				var vid = _this.val();
+
+				console.log('available', available)
+				console.log('price', price)
+				console.log('cap', cap)
+				console.log('saving', saving)
+				console.log('vid', vid)
+
+				$('.pricing-block [data-price]').text(price);
+
+				var savings_block = $('#{{section.id}} .pricing-block .price-details .saving');
+				if (saving && saving !== '') {
+					savings_block.show().find('[data-price-saving]').text(saving);
+				} else {
+					savings_block.hide();
+				}
+
+				var cap_block = $('#{{section.id}} .pricing-block .price-details .was');
+				if (cap && cap !== '') {
+					cap_block.show().find('[data-price-cap]').text(cap);
+				} else {
+					cap_block.hide();
+				}
+
+				$('.pricing-block [data-price-saving]').text(saving);
+				$('.pricing-block [data-price-cap]').text(cap);
+
+				button.data('vid', vid);
+
+				if ( available == false ){
+					button.attr("disabled", true);
+				} else {
+					button.attr("disabled", false);
+				}
+
+			});
+
+			$('#{{section.id}} .single-option-selector').trigger('change');
+
+			function addedToCart(){
+
+				buttonText = $('#{{section.id}} .j-pdp-form-submit').text();
+				$('#{{section.id}} .j-pdp-form-submit').text('Added!');
+				$('#{{section.id}} .j-pdp-form-submit').addClass('added');
+
+				setTimeout(function(){
+					$('#{{section.id}} .j-pdp-form-submit').text(buttonText);
+					$('#{{section.id}} .j-pdp-form-submit').removeClass('added');
+				}, 3000);
+
+			};
+
+			$(document).on('click', '#{{section.id}} .j-pdp-form-submit', function(e){
+
+				e.preventDefault();
+
+				var vid = $('#{{section.id}} .j-pdp-form-submit').data('vid');
+				var qty = $quantityInput.val();
+				var properties = '';
+
+				console.log(vid, qty);
+
+				
+				CartJS.addItem(vid, qty, properties, {
+		            "success": function(data, textStatus, jqXHR) {
+		                console.log('added to basket');
+		                $('body').addClass('has-cart-items');
+		                addedToCart();
+		            },
+		            "error": function(jqXHR, textStatus, errorThrown) {
+		                console.log('cart js Error');
+		            }
+		        });
+
+			});
+
+			function runDeviceView() {
+			    if ($(window).width() < 1100) {
+			        $("#{{section.id}} .form-controls").appendTo("#{{section.id}} .product-main");
+			    }
+			}
+
+			runDeviceView();
+
+			$(window).on("resize", function () {
+			    runDeviceView();
+			});
+
+			$(document).on('click', '.product-mini-list .quick-action-button', function(){
+
+				alert('Reached');
+
+				if ( $('body').hasClass('show-vu-widget') ) {
+
+					console.log('Persist VU button on PDP');
+
+				}
+
+			});
+
+
+		});
+
+    }, false);
+
+</script>
+
+{% schema %}
+  {
+    "name": "Product",
+    "limit": 1,
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+        {
+			"type": "checkbox",
+			"id": "enable_breadcrumbs",
+			"default": true,
+			"label": "Enable breadcrumbs"
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_ndd",
+			"default": true,
+			"label": "Enable next day delivery"
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_bnpl",
+			"default": true,
+			"label": "Enable buy now pay later"
+		},
+		{
+            "type": "header",
+            "content": "Benchmarks [Games]"
+        },
+        {
+            "type": "text",
+            "id": "bm-title",
+            "label": "Title"
+        },
+        {
+            "type": "textarea",
+            "id": "bm-overview",
+            "label": "Overview"
+        },
+        {
+            "type": "textarea",
+            "id": "bm-subtitle",
+            "label": "Subtitle"
+        }
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "spec",
+            "name": "Specification block",
+            "settings": [
+                
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Spec title"
+                },
+                {
+                    "type": "text",
+                    "id": "spec",
+                    "label": "Spec detail"
+                }
+
+            ]
+
+        }
+
+    ],
+
+    "templates": ["product"],
+
+    "presets" : [
+        {
+            "name": "Product"
+        }
+    ]
+
+  }
+{% endschema %}

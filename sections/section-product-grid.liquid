@@ -1,0 +1,238 @@
+{%- assign ss = section.settings -%}
+
+{%- if section.blocks.size > 0 -%}
+
+	{{ 'section-product-grid.css' | asset_url | stylesheet_tag }}
+
+	<section class="section-product-grid" id="{{section.id}}">
+		
+		<div class="page-width">
+				
+			{%- if ss.title != blank -%}
+				<h{{ss.heading_tag}} class="h{{ss.font_size}} block-title">{{ ss.title }}</h{{ss.heading_tag}}>
+			{%- endif -%}
+
+			<div class="blocks">
+				
+				{%- for block in section.blocks -%}
+
+					{%- assign bs = block.settings -%}
+
+					{%- if bs.product != blank -%}
+						<div class="block">
+							{% render 'card-product-grid', product: bs.product, button_label: ss.button_label %}
+						</div>
+					{%- endif -%}
+
+				{%- endfor -%}
+
+			</div>
+
+			{%- if ss.subtitle != blank or ss.foot_button_url != blank -%}
+				<div class="foot-title">
+					{%- if ss.subtitle != blank -%}
+						<h{{ss.sub_heading_tag}} class="h{{ss.sub_font_size}} block-subtitle">{{ ss.subtitle }}</h{{ss.sub_heading_tag}}>
+					{%- endif -%}
+					{%- if ss.foot_button_url != blank and ss.foot_button_label != blank -%}
+						<div class="btn-flex">
+							<a href="{{ ss.foot_button_url }}" class="button">{{ ss.foot_button_label }}</a>
+						</div>
+					{%- endif -%}
+				</div>
+			{%- endif -%}
+
+		</div>
+
+	</section>
+
+	{%- style -%}
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top}}px;
+			padding-bottom: {{ss.padding-bottom}}px;
+		}
+
+		#{{section.id}} .blocks {
+			gap: {{ss.block-gap}}px;
+		}
+
+		@media screen and (max-width: 750px) {
+
+			#{{section.id}} {
+				padding-top: {{ss.padding-top-m}}px;
+				padding-bottom: {{ss.padding-bottom-m}}px;
+			}
+
+		}
+
+	{%- endstyle -%}
+
+{%- endif -%}
+
+
+{% schema %}
+  {
+    "name": "Product grid",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "range",
+            "id": "heading_tag",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Title heading tag",
+            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "font_size",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Font size",
+            "info": "1 being the largest. 6 being the smallest.",
+            "default": 4
+        },
+        {
+            "type": "textarea",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "header",
+            "content": "Blocks"
+        },
+        {
+            "type": "range",
+            "id": "block-gap",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "label": "Gap between blocks",
+            "default": 20
+        },
+        {
+            "type": "text",
+            "id": "button_label",
+            "label": "Button label"
+        },
+        {
+            "type": "header",
+            "content": "Footer title (optional)"
+        },
+        {
+            "type": "range",
+            "id": "sub_heading_tag",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Title heading tag",
+            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "sub_font_size",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Font size",
+            "info": "1 being the largest. 6 being the smallest.",
+            "default": 4
+        },
+        {
+            "type": "textarea",
+            "id": "subtitle",
+            "label": "Title"
+        },
+        {
+            "type": "text",
+            "id": "foot_button_label",
+            "label": "Button label"
+        },
+        {
+            "type": "url",
+            "id": "foot_button_url",
+            "label": "Button URL"
+        },
+		{
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "product",
+            "name": "Product",
+            "settings": [
+                
+                {
+                    "type": "product",
+                    "id": "product",
+                    "label": "Product"
+                }
+
+            ]
+
+        }
+
+    ],
+
+    "presets" : [
+        {
+            "name": "Product grid"
+        }
+    ]
+
+  }
+{% endschema %}

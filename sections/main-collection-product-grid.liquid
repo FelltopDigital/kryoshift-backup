@@ -1,0 +1,293 @@
+{% assign ss = section.settings %}
+{{ 'section-collection-template.css' | asset_url | stylesheet_tag }}
+
+<section class="collection-template" id="{{section.id}}">
+
+	{%- if ss.enable_breadcrumbs -%}
+
+		<div class="page-breadcrumbs">
+			
+			<div class="page-width">
+				
+				<div class="breadcrumb-flex">
+					<a href="/">
+						{% render 'icon-home' %}
+					</a>
+					<a href="#">{{collection.title}}</a>
+				</div>
+
+			</div>
+
+		</div>	
+
+	{%- endif -%}
+	
+	<div class="page-width">
+		
+		<div class="collection-flex">
+			
+			<div class="col--filters">
+				{% render 'collection-filters', ss: ss %}
+			</div>
+
+			<div class="col--product-grid">
+				
+				<div class="block--collection-ov">
+					
+					<h1 class="collection-title h5">{{ collection.title }}</h1>
+
+					{% if collection.description != blank %}
+						<div class="rte">
+							{{ collection.description }}
+						</div>
+					{% endif %}
+
+					<div class="controls-group">
+						
+						<div class="controls">
+							
+							<div class="sorting">
+								<span class="label">Sort By</span>
+								<select id="sorting">
+
+									{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+
+									{% for option in collection.sort_options %}
+										<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+											{{ option.name }}
+										</option>
+									{% endfor %} 
+
+								</select>
+							</div>
+
+							<div class="filter-toggle-device" data-filter-drawer>
+								{% render 'icon-filter' %}
+								<span>Filter</span>
+							</div>
+
+							<div class="product-view">
+								
+								<div class="view active" data-view="grid">{% render 'icon-view-grid' %} Grid</div>
+
+								<div class="view" data-view="list">{% render 'icon-view-list' %} List</div>
+
+							</div>
+
+						</div>
+
+						<div class="product-pagination">
+
+							{% capture pagination_block %}
+
+								{% paginate collection.products by ss.products_per_page %}	
+
+									{% unless paginate.pages == 1 %}
+
+										{% assign start_index = paginate.current_offset | plus: 1 %}
+											{% assign end_index = paginate.current_offset | plus: collection.products.size %}
+
+										<div class="pagination">
+										    <p class="label">
+										      Showing {{ start_index }} – {{ end_index }} of {{ paginate.items }} Products
+										    </p>
+
+										    <div class="paging-list">
+										    	{{ paginate | default_pagination: next: 'Next', previous: 'Prev' }}
+										    </div>
+										</div>
+
+									{% endunless %}
+
+								{% endpaginate %}
+
+							{% endcapture %}
+
+							{{pagination_block}}
+
+						</div>
+
+					</div>
+
+				</div>
+
+				<div class="collection--products-grid">
+
+					{% paginate collection.products by ss.products_per_page}} of {{collection.products_count}}  %}	
+					
+						{% for product in collection.products %}
+
+							<div class="item">
+								{% render 'card-product', product: product %}
+							</div>
+
+						{% endfor %}
+
+						{{pagination_block}}
+
+					{% endpaginate %}
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</section>
+
+<script defer>
+	
+	document.addEventListener('DOMContentLoaded', function() {
+
+        $(function(){
+
+		    // Scroll to section if filter is applied
+		    if (window.location.search.includes('filter.v')) {
+		        $('html, body').animate({
+		            scrollTop: $('#{{section.id}}').offset().top
+		        }, 0);
+		    }
+
+		    // Show more filters
+		    $(document).on('click', '#{{section.id}} .j-show-more-filters', function(e){
+		        e.preventDefault();
+		        $(this).parent().parent().find('li').addClass('active');
+		        $(this).hide();
+		    });
+
+		    // Auto-submit filters on desktop
+		    if ($(window).width() > 1024) {
+		        $(document).on('change', '#collection-filter-form input:not(.preventChange)', function(){
+		            setTimeout(function(){
+		                console.log('form change');
+		                $('#collection-filter-form').submit();
+		            }, 100);
+		        });
+		    }
+
+		    // Initialize Shopify queryParams object
+		    Shopify.queryParams = {};
+
+		    // Populate queryParams from current URL
+		    if (location.search.length) {
+		        var params = location.search.substr(1).split('&');
+		        for (var i = 0; i < params.length; i++) {
+		            var keyValue = params[i].split('=');
+		            if (keyValue.length) {
+		                Shopify.queryParams[decodeURIComponent(keyValue[0])] = decodeURIComponent(keyValue[1] || '');
+		            }
+		        }
+		    }
+
+		    // Handle sort change
+		    $(document).on('change', '#sorting', function(e){
+		        e.preventDefault();
+		        var value = $(this).val();
+		        console.log(value);
+		        Shopify.queryParams.sort_by = value;
+		        location.search = new URLSearchParams(Shopify.queryParams).toString();
+		    });
+
+		    // Toggle collection filters
+		    $(document).on('click', '[data-show-collection-filters]', function(e){
+		        e.preventDefault();
+		        $('#{{section.id}} .filter--group').addClass('active');
+		        $(this).hide();
+		    });
+
+		    // Toggle product grid/list view
+		    $(document).on('click', '#{{section.id}} .product-view .view', function(){
+			    $(this).addClass('active').siblings().removeClass('active');
+
+			    var view = $(this).data('view');
+
+			    $('#{{section.id}} .collection--products-grid')
+			        .removeClass('view-grid view-list')
+			        .addClass('view-' + view);
+
+			    const url = new URL(window.location);
+			    url.searchParams.set('view', view);
+			    window.history.replaceState({}, '', url);
+
+			    // 🛠 Immediately update pagination links to include new view param
+			    $('.pagination a').each(function() {
+			        const href = new URL($(this).attr('href'), window.location.origin);
+			        href.searchParams.set('view', view);
+			        $(this).attr('href', href.toString());
+			    });
+			});
+
+		    // Apply `view` param to pagination links
+		    const urlParams = new URLSearchParams(window.location.search);
+		    const view = urlParams.get('view');
+
+		    // if (view) {
+		    //     $('.pagination a').each(function() {
+		    //         const href = new URL($(this).attr('href'), window.location.origin);
+		    //         href.searchParams.set('view', view);
+		    //         $(this).attr('href', href.toString());
+		    //     });
+		    // }
+
+		    // Trigger view switch if view param exists
+		    if (view) {
+		        $('.product-view [data-view="' + view + '"]').trigger('click');
+		    }
+
+		    // Filter drawer toggle (for mobile or expanded view)
+		    $(document).on('click', '[data-filter-drawer]', function(e){
+		        e.preventDefault();
+		        $('#{{section.id}} .collection-flex .col--filters').fadeToggle().toggleClass('expanded');
+		    });
+
+		});
+
+
+    }, false);
+
+</script>
+
+
+{% schema %}
+  {
+    "name": "Collection",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_breadcrumbs",
+			"default": true,
+			"label": "Enable breadcrumbs"
+		},
+		{
+			"type": "number",
+			"id": "products_per_page",
+			"default": 3,
+			"label": "Products per page"
+		},
+		{
+			"type": "number",
+			"id": "filters_to_show",
+			"default": 2,
+			"label": "Filters to show"
+		}
+        
+    ],
+
+    "templates": ["collection"],
+
+    "presets" : [
+        {
+            "name": "Collection"
+        }
+    ]
+
+  }
+{% endschema %}

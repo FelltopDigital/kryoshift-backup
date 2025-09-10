@@ -1,0 +1,386 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "disable_content": true,
+        "font_size": 4,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "section_image_only_wTGyYW": {
+      "type": "section-image-only",
+      "settings": {
+        "enable_container": false,
+        "image": "shopify://shop_images/fortnite-banner_758e69d8-57c5-4c14-b205-6d59aca9f639.jpg",
+        "image_m": "shopify://shop_images/fortnite-banner_758e69d8-57c5-4c14-b205-6d59aca9f639.jpg",
+        "padding-top": 0,
+        "padding-bottom": 0,
+        "padding-top-m": 0,
+        "padding-bottom-m": 0
+      }
+    },
+    "rich_text_qJMAdT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eaNbVi": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 2,
+            "font_size": 4,
+            "title": "Fortnite GAMING PCS",
+            "color": "#ffffff"
+          }
+        },
+        "heading_c3YdaU": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 3,
+            "font_size": 6,
+            "title": "THE BATTLE IS BUILDING!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_iGNji8": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Be the last player standing in Battle Royale and Zero Build. Explore and survive in LEGO Fortnite, blast to the finish in Rocket Racing, or headline a concert with Fortnite Festival.</p>"
+          }
+        },
+        "btn_XzGMQY": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_qBB6fc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_8PkjyP": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cs-logo_771f9197-b34e-4106-880b-4d82d5d3be66.png",
+            "label": "",
+            "url": "shopify://pages/counter-strike-2"
+          }
+        },
+        "btn_YAmbmX": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/valorant-logo.png",
+            "label": "",
+            "url": "shopify://pages/valorant"
+          }
+        },
+        "btn_PKnmfa": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/minecraft-logo.png",
+            "label": "",
+            "url": "shopify://pages/minecraft"
+          }
+        },
+        "btn_WWRiW9": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/gta-logo.png",
+            "label": "",
+            "url": "shopify://pages/gta-v-gta-online"
+          }
+        },
+        "btn_zLtitP": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/apex-logo.png",
+            "label": "",
+            "url": "shopify://pages/apex-legends"
+          }
+        },
+        "btn_7fN9Xt": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cyberpunk-logo.png",
+            "label": "",
+            "url": "shopify://pages/cyberpunk-2077"
+          }
+        },
+        "btn_HBhaQF": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        },
+        "btn_dixyEp": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eaNbVi",
+        "heading_c3YdaU",
+        "richtext_iGNji8",
+        "btn_XzGMQY",
+        "btn_qBB6fc",
+        "btn_8PkjyP",
+        "btn_YAmbmX",
+        "btn_PKnmfa",
+        "btn_WWRiW9",
+        "btn_zLtitP",
+        "btn_7fN9Xt",
+        "btn_HBhaQF",
+        "btn_dixyEp"
+      ],
+      "settings": {
+        "padding-top": 70,
+        "padding-bottom": 80,
+        "padding-top-m": 30,
+        "padding-bottom-m": 40
+      }
+    },
+    "section_spotlight_block_pdMfyt": {
+      "type": "section-spotlight-block",
+      "blocks": {
+        "heading_BH8rzb": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "PRO-LEVEL FPS!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_VqRNEy": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Whether you’re building, editing, or taking the high ground, high frame rates = better reaction time. KryoShift rigs keep you locked at 165+ FPS with zero stutter.</p>"
+          }
+        },
+        "heading_yRdmwT": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "TACTICAL READINESS!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_bXJ9we": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>From Zero Build to Arena mode, every competitive match needs precision. Our systems ensure quick asset loading and smooth inputs — no rubber banding, no lag.</p>"
+          }
+        },
+        "heading_DEx38B": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "EASY ON YOUR SYSTEM!",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_L3dkkt": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Fortnite runs well on most PCs, but cheap builds can choke during intense moments. Even our entry-level configs stay cool and stable in endgame circles.</p>"
+          }
+        },
+        "heading_QbDbYh": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "DESIGNED FOR COMPETITIVE PLAY.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_NKWari": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>KryoShift builds deliver instant response, high refresh support, and system tuning for consistent performance across all Fortnite updates.</p>"
+          }
+        },
+        "heading_bpbBfY": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "STREAM AND MULTITASK WITH CONFIDENCE.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_7Hpaky": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Stream to Twitch, chat on Discord, and record clips while you dominate. No dropped frames. No crashes. Just Victory Royales.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BH8rzb",
+        "richtext_VqRNEy",
+        "heading_yRdmwT",
+        "richtext_bXJ9we",
+        "heading_DEx38B",
+        "richtext_L3dkkt",
+        "heading_QbDbYh",
+        "richtext_NKWari",
+        "heading_bpbBfY",
+        "richtext_7Hpaky"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/fortnite-content.jpg",
+        "image-position": "",
+        "padding-top": 0,
+        "padding-bottom": 85,
+        "padding-top-m": 0,
+        "padding-bottom-m": 30
+      }
+    },
+    "section_product_grid_rgPUD9": {
+      "type": "section-product-grid",
+      "blocks": {
+        "product_9EqAYt": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-ryzen-5-5600x-32gb-1tb-nvidia-rtx-5080"
+          }
+        },
+        "product_tfE4yp": {
+          "type": "product",
+          "settings": {
+            "product": "the-vantage-core-i7-rtx-4070-super-edge-gaming-pc"
+          }
+        },
+        "product_4fGdb4": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-9950x-64gb-4tb-nvidia-rtx-5090"
+          }
+        }
+      },
+      "block_order": [
+        "product_9EqAYt",
+        "product_tfE4yp",
+        "product_4fGdb4"
+      ],
+      "settings": {
+        "heading_tag": 3,
+        "font_size": 4,
+        "title": "Our recommendations",
+        "block-gap": 10,
+        "button_label": "View this PC",
+        "sub_heading_tag": 6,
+        "sub_font_size": 4,
+        "subtitle": "Can’t find the right PC?",
+        "foot_button_label": "Explore Range",
+        "foot_button_url": "shopify://collections/pre-built-pcs",
+        "padding-top": 0,
+        "padding-bottom": 80,
+        "padding-top-m": 0,
+        "padding-bottom-m": 40
+      }
+    },
+    "image_banner_ykpbXj": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_dhF9A7": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "What’s Your Game?"
+          }
+        },
+        "richtext_rFpHTq": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Select your favourite games to view our recommendations for the best pre-built PC for you. </p>"
+          }
+        },
+        "btn_R9EyDd": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_n74xKw": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_nrwig3": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        },
+        "btn_XKCdGF": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dhF9A7",
+        "richtext_rFpHTq",
+        "btn_R9EyDd",
+        "btn_n74xKw",
+        "btn_nrwig3",
+        "btn_XKCdGF"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/video-bg_cd15308f-2294-4f4b-936d-8d592b9fe544.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 100,
+        "padding-bottom": 100,
+        "padding-top-m": 50,
+        "padding-bottom-m": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_image_only_wTGyYW",
+    "rich_text_qJMAdT",
+    "section_spotlight_block_pdMfyt",
+    "section_product_grid_rgPUD9",
+    "image_banner_ykpbXj"
+  ]
+}

@@ -1,0 +1,261 @@
+{{ 'main-cart.css' | asset_url | stylesheet_tag }}
+
+{% assign ss = section.settings %}
+{% assign itemHasFinance = false %}
+
+<section class="main-cart-template" id="{{section.id}}">
+	
+	{%- if ss.enable_breadcrumbs -%}
+
+		<div class="page-breadcrumbs">
+			
+			<div class="page-width">
+				
+				<div class="breadcrumb-flex">
+					<a href="/">
+						{% render 'icon-home' %}
+					</a>
+					<a href="#">Basket</a>
+				</div>
+
+			</div>
+
+		</div>	
+
+	{%- endif -%}
+
+	<div class="page-width">
+
+		<form action="{{ routes.cart_url }}" method="post" class="flex">
+			
+			<div class="cart-container">
+
+				<div class="cart-container--inner">
+
+					{% if cart.items.size > 0 %}
+
+						<div class="cart-table">
+
+							<div class="table-head">
+								
+								<div data-quantity>Quantity</div>
+								<div data-desc>Description</div>
+								<div data-code>Code</div>
+								<div data-price>Price</div>
+								<div data-total>Total</div>
+
+							</div>
+						
+							<div class="table-body">
+								{% for item in cart.items %}
+
+									{% unless item.product.metafields.custom.exclude_from_buy_now_pay_later == true %}
+										{% assign itemHasFinance = true %}
+									{% endunless %}
+
+									<div class="table-row">
+
+										<div data-quantity>
+											<div class="qty-selection j-qty-selection">
+												<div class="controls">
+													<span data-qty-plus></span>
+													<span data-qty-minus></span>
+												</div>
+												<input type="number" id="quantity" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" readonly>
+											</div>
+											<div class="qty-buttons">
+												<button type="submit" name="update">Update</button>
+												<button type="submit" name="updates[{{ item.key }}]" value="0" class="cart__remove-button">Remove</button>
+											</div>
+										</div>
+
+										<div data-desc>
+											<a href="{{ item.url }}">
+												<div class="p-img">
+													{% render 'image', image: item.image %}
+												</div>
+												<p class="product-title">{{ item.title }}</p>
+											</a>
+										</div>
+										<div data-code>
+											{{ item.sku | default: 'N/A' }}
+										</div>
+										<div data-price>
+											{{ item.price | money }}
+										</div>
+										<div data-total>{{ item.price | times: item.quantity | money }}</div>
+
+									</div>
+
+								{% endfor %}
+							</div>
+
+						</div>
+
+					{% else %}
+
+						<div class="no-items">
+
+							{% if ss.no-items-msg != blank %}
+								<span>{{ss.no-items-msg}}</span>
+							{% endif %}
+
+							{% if ss.no-items-btn != blank %}
+								<div class="btn-flex">
+									<a href="{{ss.no-items-btn-url}}" class="button">{{ss.no-items-btn}}</a>
+								</div>
+							{% endif %}
+
+						</div>
+
+					{% endif %}
+
+				</div>
+
+				{% if cart.items.size > 0 %}
+
+					<div class="cart-footer">
+						
+						<button type="submit" name="update" class="button">
+							{% render 'icon-refresh' %}
+							Update basket
+						</button>
+                        {% if ss.enable_bnpl and itemHasFinance %}
+                          {% assign threshold = settings.finance_limit | times: 100 %}
+                          {% if cart.total_price < threshold and settings.finance-page-url != blank %}
+                              <p class="note">Spread the cost of your build from <span>{{ cart.total_price | divided_by: settings.finance_split_terms | money }}</span> per month <a href="{{settings.finance-page-url}}">view finance options</a></p>
+                          {% endif %}
+                        {% endif %}
+
+					</div>
+
+				{% endif %}
+
+			</div>
+
+			{% if cart.items.size > 0 %}
+
+				<div class="sidebar">
+
+					<div class="group">
+						<span>Checkout</span>
+					</div>
+
+					<div class="group">
+						<div>
+							<span>Basket Subtotal (inc VAT)</span>
+							<span><strong>{{ cart.total_price | money }}</strong></span>
+						</div>
+						<div>
+							<span>Shipping Cost</span>
+							<span>Calculated at checkout</span>
+						</div>
+					</div>
+
+					<div class="group">
+
+						<div class="group--total">
+							<span>Total:</span>
+							<span><strong>{{ cart.total_price | money }}</strong></span>
+						</div>
+
+						{% if ss.enable_bnpl and itemHasFinance %}
+                          {% assign threshold = settings.finance_limit | times: 100 %}
+                          {% if cart.total_price < threshold and settings.finance-page-url != blank %}
+							<p class="note">Click checkout to pay by card or finance</p>
+						  {% endif %}
+						{% else %}
+							<p class="note">Click checkout to pay by card</p>
+						{% endif %}
+						
+						<button type="submit" name="checkout" class="button">Checkout Now</button>
+
+					</div>
+
+				</div>
+
+			{% endif %}
+
+		</form>
+
+	</div>
+
+</section>
+
+<script defer>
+
+	document.addEventListener('DOMContentLoaded', function() {
+
+        $(function(){
+	
+			$(document).on('click', '#{{section.id}} .j-qty-selection .controls span', function() {
+				var input = $(this).parent().parent().find('input');
+			    var quantity = parseFloat(input.val()) || 0; // Ensure it's a number
+
+			    if ($(this).data('qty-plus') !== undefined) {
+			        quantity++; // Increase quantity
+			        console.log('increase qty');
+			    } else {
+			        if (quantity > 0) {
+			            quantity--; // Decrease quantity (but not below 0)
+			            console.log('decrease qty');
+			        }
+			    }
+
+			    input.val(quantity); // Update input value
+			});
+
+		});
+
+    }, false);
+
+</script>
+
+{% schema %}
+  {
+    "name": "Cart",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_breadcrumbs",
+			"default": true,
+			"label": "Enable breadcrumbs"
+		},
+        {
+			"type": "checkbox",
+			"id": "enable_bnpl",
+			"default": true,
+			"label": "Enable buy now pay later"
+		},
+		{
+            "type": "header",
+            "content": "Empty cart message"
+        },
+        {
+            "type": "text",
+            "id": "no-items-msg",
+            "label": "Message"
+        },
+        {
+            "type": "text",
+            "id": "no-items-btn",
+            "label": "Button title"
+        },
+        {
+            "type": "url",
+            "id": "no-items-btn-url",
+            "label": "Button URL"
+        }
+        
+    ],
+
+    "templates": ["cart"]
+
+  }
+{% endschema %}

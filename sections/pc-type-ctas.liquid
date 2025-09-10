@@ -1,0 +1,204 @@
+{% assign ss = section.settings %}
+{{ 'section-image-with-text-blocks.css' | asset_url | stylesheet_tag }}
+
+<section class="image-text-blocks" id="{{section.id}}">
+	
+	<div class="page-width">
+		
+		{% if ss.title != blank %}
+			<h{{ss.heading_tag}} class="h{{ss.font_size}} section-title">{{ ss.title }}</h{{ss.heading_tag}}>
+		{% endif %}
+
+		{% if section.blocks.size > 0 %}
+			<div class="blocks">
+				
+				{% for block in section.blocks %}
+
+					{% assign bs = block.settings %}
+				
+					<div class="block">
+						
+						{% if bs.image != blank %}
+							<div class="media">
+								{% render 'image', image: bs.image %}
+							</div>
+						{% endif %}
+
+						{% if bs.title != blank %}
+							<p class="block-title h5">{{ bs.title }}</p>
+						{% endif %}
+
+						{% if bs.ov != blank %}
+							<p class="block-ov">{{ bs.ov }}</p>
+						{% endif %}
+
+						{% if bs.url != blank %}
+							<div class="btn-flex">
+								<a href="{{bs.url}}" {% if bs.url contains 'https' %}target="_blank"{% endif %} class="button">{{bs.label}}</a>
+							</div>
+						{% endif %}
+
+					</div>
+
+				{% endfor %}
+
+
+			</div>
+		{% endif %}
+
+	</div>
+
+</section>
+
+{% style %}
+
+	#{{section.id}} {
+		padding-top: {{ss.padding-top}}px;
+		padding-bottom: {{ss.padding-bottom}}px;
+	}
+
+	@media screen and (max-width: 750px) {
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top-m}}px;
+			padding-bottom: {{ss.padding-bottom-m}}px;
+		}
+
+	}
+
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Image with text blocks",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "header",
+            "content": "Title"
+        },
+        {
+            "type": "range",
+            "id": "heading_tag",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Title heading tag",
+            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "font_size",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Font size",
+            "info": "1 being the largest. 6 being the smallest.",
+            "default": 4
+        },
+        {
+            "type": "textarea",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image",
+                    "info": "Recommended size: 720x480"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title"
+                },
+                {
+                    "type": "textarea",
+                    "id": "ov",
+                    "label": "Overview"
+                },
+                {
+		            "type": "text",
+		            "id": "label",
+		            "label": "Button label"
+		        },
+		        {
+		            "type": "url",
+		            "id": "url",
+		            "label": "Button URL"
+		        }
+
+            ]
+
+        }
+
+    ],
+
+    "presets" : [
+        {
+            "name": "Image with text blocks"
+        }
+    ]
+
+  }
+{% endschema %}

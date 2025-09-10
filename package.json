@@ -1,0 +1,27 @@
+{
+  "name": "Rich Cronin Ltd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "webpack.mix.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx mix watch",
+    "prod": "npx mix --production",
+    "pull": "shopify theme pull --nodelete",
+    "push": "shopify theme push",
+    "serve": "shopify theme serve"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "laravel-mix": "^6.0.49",
+    "postcss-combine-media-query": "^1.0.1",
+    "postcss-preset-env": "^9.1.1",
+    "resolve-url-loader": "^5.0.0",
+    "sass": "^1.64.2",
+    "sass-loader": "^12.6.0"
+  },
+  "dependencies": {
+    "slick-carousel": "^1.8.1"
+  }
+}

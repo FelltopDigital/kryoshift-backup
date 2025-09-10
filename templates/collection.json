@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "hero_8NpGQA": {
+      "type": "hero",
+      "blocks": {
+        "block_image_e6HexN": {
+          "type": "block-image",
+          "settings": {
+            "url": "shopify:\/\/pages\/nvidia-landing-page-50-series",
+            "image": "shopify:\/\/shop_images\/3560364-ces25-gtmk-50s-sb-box-1160x185-engb.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "block_image_e6HexN"
+      ],
+      "name": "Hero",
+      "settings": {}
+    },
+    "section_product_feature_kBWyPJ": {
+      "type": "section-product-feature",
+      "disabled": true,
+      "settings": {
+        "product": "the-vantage-core-i7-rtx-4070-super-edge-gaming-pc",
+        "image": "shopify://shop_images/collection-product.jpg",
+        "image-m": "shopify://shop_images/collection-hero-mobile.jpg",
+        "title": "Onyx Ryzen 5 RTX 4070 SUPER Origin Gaming PC",
+        "desc": "Armed with six cores, this powerful CPU delivers superior multitasking capabilities for both your heavy-duty gaming and extensive.",
+        "link_title": "View This PC"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "enable_breadcrumbs": false,
+        "products_per_page": 16,
+        "filters_to_show": 10
+      }
+    },
+    "image_banner_nDBdrh": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_PLMRhM": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "YOUR SYSTEM. YOUR WAY."
+          }
+        },
+        "richtext_RPrrAx": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Choose your platform to customise a KryoShift PC that’s performance-tuned, compatibility-checked, and built for serious play.<\/p>"
+          }
+        },
+        "btn_JVkGiE": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/intel_90d7b31d-8388-4df4-9825-132feca5aecc.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/intel-custom-build"
+          }
+        },
+        "btn_fmwL3p": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/amd-button_2.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "heading_PLMRhM",
+        "richtext_RPrrAx",
+        "btn_JVkGiE",
+        "btn_fmwL3p"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/intel-amd-background.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 150,
+        "padding-bottom": 150,
+        "padding-top-m": 40,
+        "padding-bottom-m": 40
+      }
+    }
+  },
+  "order": [
+    "hero_8NpGQA",
+    "section_product_feature_kBWyPJ",
+    "product-grid",
+    "image_banner_nDBdrh"
+  ]
+}

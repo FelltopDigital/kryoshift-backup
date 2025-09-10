@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "disable_content": true,
+        "font_size": 3,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "configurator_jVEjKQ": {
+      "type": "configurator",
+      "blocks": {
+        "collection_6UTUpK": {
+          "type": "collection",
+          "settings": {
+            "collection": "processor"
+          }
+        },
+        "collection_r3c3By": {
+          "type": "collection",
+          "settings": {
+            "collection": "motherboard"
+          }
+        },
+        "collection_bwHza9": {
+          "type": "collection",
+          "settings": {
+            "collection": "memory"
+          }
+        },
+        "collection_EKtzb8": {
+          "type": "collection",
+          "settings": {
+            "collection": "graphics-card"
+          }
+        },
+        "collection_n7YypM": {
+          "type": "collection",
+          "settings": {
+            "collection": "graphics-card-support-bracket"
+          }
+        },
+        "collection_8QD3mw": {
+          "type": "collection",
+          "settings": {
+            "collection": "storage"
+          }
+        },
+        "collection_FNkxmz": {
+          "type": "collection",
+          "settings": {
+            "collection": "power-supply"
+          }
+        },
+        "collection_xtPmeD": {
+          "type": "collection",
+          "settings": {
+            "collection": "processor-cooling"
+          }
+        },
+        "collection_wGWknt": {
+          "type": "collection",
+          "settings": {
+            "collection": "case-fans"
+          }
+        },
+        "collection_zL7RxY": {
+          "type": "collection",
+          "settings": {
+            "collection": "networking"
+          }
+        },
+        "collection_bRhA9B": {
+          "type": "collection",
+          "settings": {
+            "collection": "operating-system"
+          }
+        },
+        "config_meta_block_VVbzAz": {
+          "type": "config_meta_block",
+          "settings": {
+            "meta_text": "Ready in 7 days",
+            "meta_icon": "van"
+          }
+        },
+        "config_meta_block_MhccDY": {
+          "type": "config_meta_block",
+          "settings": {
+            "meta_text": "Customer Service",
+            "meta_icon": "headphones"
+          }
+        },
+        "config_meta_block_3cCgjf": {
+          "type": "config_meta_block",
+          "settings": {
+            "meta_text": "3-Year Warranty",
+            "meta_icon": "clock"
+          }
+        },
+        "config_meta_block_gEFUTm": {
+          "type": "config_meta_block",
+          "settings": {
+            "meta_text": "UK Assembled",
+            "meta_icon": "padlock"
+          }
+        }
+      },
+      "block_order": [
+        "collection_6UTUpK",
+        "collection_r3c3By",
+        "collection_bwHza9",
+        "collection_EKtzb8",
+        "collection_n7YypM",
+        "collection_8QD3mw",
+        "collection_FNkxmz",
+        "collection_xtPmeD",
+        "collection_wGWknt",
+        "collection_zL7RxY",
+        "collection_bRhA9B",
+        "config_meta_block_VVbzAz",
+        "config_meta_block_MhccDY",
+        "config_meta_block_3cCgjf",
+        "config_meta_block_gEFUTm"
+      ],
+      "settings": {
+        "show_finance_options": false,
+        "finance_text": "",
+        "finance_url": "shopify://pages/payment-and-security-policy",
+        "configurator_logo": "shopify://shop_images/amd.png"
+      }
+    },
+    "image_banner_rwg3TU": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_BCYcN8": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 4,
+            "font_size": 3,
+            "title": "YOUR SYSTEM. YOUR WAY."
+          }
+        },
+        "richtext_QJXxkG": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Choose your platform to customise a KryoShift PC that’s performance-tuned, compatibility-checked, and built for serious play.</p>"
+          }
+        },
+        "btn_jTqDkn": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/intel-button_2.png",
+            "label": "",
+            "url": "shopify://pages/intel-custom-build"
+          }
+        },
+        "btn_haBPwc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/amd_a202e8b4-ad56-48f8-b748-a9f0d4e996ae.png",
+            "label": "",
+            "url": "shopify://pages/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BCYcN8",
+        "richtext_QJXxkG",
+        "btn_jTqDkn",
+        "btn_haBPwc"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/intel-amd-background.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 200,
+        "padding-bottom": 200,
+        "padding-top-m": 40,
+        "padding-bottom-m": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "configurator_jVEjKQ",
+    "image_banner_rwg3TU"
+  ]
+}

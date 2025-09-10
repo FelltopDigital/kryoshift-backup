@@ -1,0 +1,36 @@
+.section-rich-text .content {
+  text-align: center;
+}
+.section-rich-text .content .block-title {
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}
+.section-rich-text .content .block-richtext {
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+.section-rich-text .content .btn-flex {
+  gap: 10px;
+  margin: 30px auto 0;
+  max-width: 1200px;
+}
+.section-rich-text .content .btn-flex .button {
+  padding: 15px 30px;
+  min-width: 0;
+  min-width: initial;
+}
+.section-rich-text .content .btn-flex .button img {
+  height: 27px;
+  width: 110px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media screen and (max-width: 1024px) {
+  .section-rich-text .content .btn-flex .button {
+    padding: 14px;
+  }
+  .section-rich-text .content .btn-flex .button img {
+    width: 70px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,201 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "spec_4danMT": {
+          "type": "spec",
+          "settings": {
+            "title": "Case",
+            "spec": "{{ product.metafields.spec.case.value }}"
+          }
+        },
+        "spec_7nYdwf": {
+          "type": "spec",
+          "settings": {
+            "title": "Processor",
+            "spec": "{{ product.metafields.spec.processor.value }}"
+          }
+        },
+        "spec_DhKcCQ": {
+          "type": "spec",
+          "settings": {
+            "title": "Motherboard",
+            "spec": "{{ product.metafields.spec.motherboard.value }}"
+          }
+        },
+        "spec_yph6JV": {
+          "type": "spec",
+          "settings": {
+            "title": "Memory",
+            "spec": "{{ product.metafields.spec.memory.value }}"
+          }
+        },
+        "spec_9Jyjyz": {
+          "type": "spec",
+          "settings": {
+            "title": "GPU",
+            "spec": "{{ product.metafields.spec.gpu.value }}"
+          }
+        },
+        "spec_QPpWaM": {
+          "type": "spec",
+          "settings": {
+            "title": "Storage",
+            "spec": "{{ product.metafields.spec.storage.value }}"
+          }
+        },
+        "spec_VcVUV3": {
+          "type": "spec",
+          "settings": {
+            "title": "Power supply",
+            "spec": "{{ product.metafields.spec.power_supply.value }}"
+          }
+        },
+        "spec_HrMcVg": {
+          "type": "spec",
+          "settings": {
+            "title": "Cooling",
+            "spec": "{{ product.metafields.spec.cooling.value }}"
+          }
+        },
+        "spec_fUthxV": {
+          "type": "spec",
+          "settings": {
+            "title": "WiFi",
+            "spec": "{{ product.metafields.spec.wifi.value }}"
+          }
+        },
+        "spec_3k64AJ": {
+          "type": "spec",
+          "settings": {
+            "title": "Operating system",
+            "spec": "{{ product.metafields.spec.operating_system.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "spec_4danMT",
+        "spec_7nYdwf",
+        "spec_DhKcCQ",
+        "spec_yph6JV",
+        "spec_9Jyjyz",
+        "spec_QPpWaM",
+        "spec_VcVUV3",
+        "spec_HrMcVg",
+        "spec_fUthxV",
+        "spec_3k64AJ"
+      ],
+      "settings": {
+        "enable_breadcrumbs": true,
+        "enable_ndd": false,
+        "enable_bnpl": false,
+        "bm-title": "Benchmarks",
+        "bm-overview": "With Unlimited Turbo Duration, processors run at unbelievable power levels and achieve turbo frequency whenever your workload demands it (125W CPUs only).",
+        "bm-subtitle": "The most popular free to play games at high setting"
+      }
+    },
+    "image_banner_fUtWef": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_BCYcN8": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 4,
+            "font_size": 3,
+            "title": "What’s Your Game?"
+          }
+        },
+        "richtext_QJXxkG": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Select your favourite games to view our recommendations for the best pre-built PC for you. </p>"
+          }
+        },
+        "btn_jTqDkn": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_haBPwc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_fGRiMi": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        },
+        "btn_fYgdNa": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BCYcN8",
+        "richtext_QJXxkG",
+        "btn_jTqDkn",
+        "btn_haBPwc",
+        "btn_fGRiMi",
+        "btn_fYgdNa"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/video-bg.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 200,
+        "padding-bottom": 200,
+        "padding-top-m": 40,
+        "padding-bottom-m": 40
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_fUtWef",
+    "related-products"
+  ]
+}

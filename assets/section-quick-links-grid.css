@@ -1,0 +1,76 @@
+.quick-links-grid .block-title {
+  text-align: center;
+  margin: 0 0 38px 0;
+  text-transform: uppercase;
+}
+.quick-links-grid .blocks {
+  display: flex;
+  flex-wrap: wrap;
+}
+.quick-links-grid .blocks .block {
+  padding: 0 15px 20px 0;
+  width: 50%;
+}
+.quick-links-grid .blocks .block .block--link {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 25px 35px;
+  text-transform: uppercase;
+  font-family: var(--font-heading-family);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: 0.3s border-color;
+  background: rgba(0, 0, 0, 0.2);
+}
+.quick-links-grid .blocks .block .block--link:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.quick-links-grid .blocks .block .block--link svg {
+  width: 10px;
+  height: auto;
+  height: initial;
+}
+.quick-links-grid.column-one .blocks {
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.quick-links-grid.column-one .blocks .block {
+  width: 100%;
+  padding: 0;
+}
+.quick-links-grid.links-inline .blocks {
+  gap: 30px;
+  justify-content: center;
+}
+.quick-links-grid.links-inline .blocks .block {
+  width: auto;
+  width: initial;
+  padding: 0;
+}
+.quick-links-grid.links-inline .blocks .block .block--link {
+  gap: 30px;
+}
+@media screen and (max-width: 1024px) {
+  .quick-links-grid .blocks {
+    gap: 10px;
+  }
+  .quick-links-grid .blocks .block {
+    width: 100%;
+    padding: 0;
+  }
+}
+@media screen and (max-width: 750px) {
+  .quick-links-grid .blocks .block .block--link {
+    border-radius: 20px;
+    font-size: 14px;
+    padding: 20px;
+  }
+  .quick-links-grid.links-inline .blocks {
+    gap: 10px;
+  }
+  .quick-links-grid.links-inline .blocks .block {
+    width: 100%;
+  }
+}

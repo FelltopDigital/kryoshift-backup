@@ -1,0 +1,303 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_BeUjyH": {
+      "type": "hero",
+      "blocks": {
+        "block_ngCpHH": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "heading_tag": 1,
+            "font_size": 2,
+            "title": "",
+            "subtitle": "",
+            "richtext": "",
+            "label": "FIND OUT MORE",
+            "url": "shopify://pages/nvidia-landing-page-50-series",
+            "image": "shopify://shop_images/1800x800.jpg",
+            "image-m": "shopify://shop_images/1800x800.jpg"
+          }
+        },
+        "block_image_LHih6b": {
+          "type": "block-image",
+          "settings": {
+            "url": "shopify://pages/nvidia-landing-page-50-series",
+            "image": "shopify://shop_images/1800x800.jpg",
+            "image-m": "shopify://shop_images/1800x800.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "block_ngCpHH",
+        "block_image_LHih6b"
+      ],
+      "settings": {}
+    },
+    "multicolumn_jheQdE": {
+      "type": "multicolumn",
+      "blocks": {
+        "block_rgU7Lp": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Vector.png",
+            "title": "Customer Service",
+            "desc": "Expert help and aftercare from real PC enthusiasts.",
+            "url": ""
+          }
+        },
+        "block_fFk3fX": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Vector-1.png",
+            "title": "Free & Tracked Delivery",
+            "desc": "Each PC is custom built and shipped quickly — we’ll notify you every step of the way.",
+            "url": ""
+          }
+        },
+        "block_NGJtth": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Vector-2.png",
+            "title": "Flexible Checkout",
+            "desc": "Pay securely with your card, Apple Pay, Google Pay & more at checkout.",
+            "url": ""
+          }
+        },
+        "block_yjEHd6": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/icon-lock.png",
+            "title": "Secure Payments",
+            "desc": "Trusted, encrypted payment processing at every step.",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_rgU7Lp",
+        "block_fFk3fX",
+        "block_NGJtth",
+        "block_yjEHd6"
+      ],
+      "settings": {
+        "heading_tag": 6,
+        "font_size": 4,
+        "title": "",
+        "text-alignment": "text-align-left",
+        "padding-top": 60,
+        "padding-bottom": 60,
+        "padding-top-m": 30,
+        "padding-bottom-m": 30
+      }
+    },
+    "pc_type_ctas_LXcway": {
+      "type": "pc-type-ctas",
+      "blocks": {
+        "block_NqCbxL": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/intel_round.png",
+            "title": "Intel Custom Build",
+            "ov": "Choose your ideal Intel-powered system and customise every detail to match your playstyle and performance needs.",
+            "label": "Configure an Intel System",
+            "url": "shopify://pages/intel-custom-build"
+          }
+        },
+        "block_GNtKwU": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/amd_round.png",
+            "title": "AMD Custom Build",
+            "ov": "Prefer AMD? Build your dream rig using Ryzen processors and fine-tune it for maximum gaming power and value.",
+            "label": "Configure an AMD System",
+            "url": "shopify://pages/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "block_NqCbxL",
+        "block_GNtKwU"
+      ],
+      "settings": {
+        "heading_tag": 6,
+        "font_size": 4,
+        "title": "Configure Your PC",
+        "padding-top": 0,
+        "padding-bottom": 40,
+        "padding-top-m": 0,
+        "padding-bottom-m": 50
+      }
+    },
+    "section_support_quick_links_pLzWBf": {
+      "type": "section-support-quick-links",
+      "blocks": {
+        "block_kzqbjk": {
+          "type": "block",
+          "settings": {
+            "title": "WHY KRYOSHIFT",
+            "url": "shopify://pages/why-buy-from-us"
+          }
+        },
+        "block_4UMDXC": {
+          "type": "block",
+          "settings": {
+            "title": "PAYMENT METHODS",
+            "url": "shopify://pages/payment-and-security-policy"
+          }
+        },
+        "block_XeCJdt": {
+          "type": "block",
+          "settings": {
+            "title": "PRE-BUILT",
+            "url": "shopify://collections/pre-built-pcs"
+          }
+        }
+      },
+      "block_order": [
+        "block_kzqbjk",
+        "block_4UMDXC",
+        "block_XeCJdt"
+      ],
+      "settings": {
+        "heading_tag": 6,
+        "font_size": 4,
+        "title": "EXPLORE KRYOSHIFT",
+        "block-style": "links-inline",
+        "padding-top": 80,
+        "padding-bottom": 0,
+        "padding-top-m": 0,
+        "padding-bottom-m": 60
+      }
+    },
+    "section_product_grid_TxcYwY": {
+      "type": "section-product-grid",
+      "blocks": {
+        "product_BEYPte": {
+          "type": "product",
+          "settings": {
+            "product": "filter-test-3"
+          }
+        },
+        "product_D7bPKg": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-ryzen-7-9800x3d-32gb-2tb-nvidia-5070ti"
+          }
+        },
+        "product_QapDMk": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-9950x-64gb-4tb-nvidia-rtx-5090"
+          }
+        }
+      },
+      "block_order": [
+        "product_BEYPte",
+        "product_D7bPKg",
+        "product_QapDMk"
+      ],
+      "settings": {
+        "heading_tag": 6,
+        "font_size": 4,
+        "title": "Popular Pre Builds",
+        "block-gap": 30,
+        "button_label": "View This PC",
+        "sub_heading_tag": 6,
+        "sub_font_size": 4,
+        "subtitle": "Can’t find the right PC?",
+        "foot_button_label": "Explore Range",
+        "foot_button_url": "shopify://collections/pre-built-pcs",
+        "padding-top": 60,
+        "padding-bottom": 60,
+        "padding-top-m": 0,
+        "padding-bottom-m": 40
+      }
+    },
+    "image_banner_AMiYKj": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_ECthjY": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "What’s Your Game?"
+          }
+        },
+        "richtext_N6eWp3": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Select your favourite games to view our recommendations for the best pre-built PC for you. </p>"
+          }
+        },
+        "btn_HdmUdT": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_MbDhw3": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_zpnQHT": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        },
+        "btn_YCtfMC": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ECthjY",
+        "richtext_N6eWp3",
+        "btn_HdmUdT",
+        "btn_MbDhw3",
+        "btn_zpnQHT",
+        "btn_YCtfMC"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/video-bg.jpg",
+        "color": "#ffffff",
+        "text-color": "#121212",
+        "enable_corner": true,
+        "padding-top": 100,
+        "padding-bottom": 100,
+        "padding-top-m": 30,
+        "padding-bottom-m": 30
+      }
+    }
+  },
+  "order": [
+    "hero_BeUjyH",
+    "multicolumn_jheQdE",
+    "pc_type_ctas_LXcway",
+    "section_support_quick_links_pLzWBf",
+    "section_product_grid_TxcYwY",
+    "image_banner_AMiYKj"
+  ]
+}

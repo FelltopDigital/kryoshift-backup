@@ -1,0 +1,40 @@
+.section-product-feature {
+
+	padding: 50px 0;
+	position: relative;
+
+	.content {
+
+		width: 40%;
+
+		@media screen and (max-width: 1024px) {
+			width: 100%;
+		}
+
+		h2 {
+			margin: 0 0 15px 0;
+			font-size: 32px;
+		}
+
+		p {
+			margin: 0 0 15px 0;
+		}
+
+		.btn-flex {
+			a {
+				color: var(--color-primary);
+				display: flex;
+				gap: 12px;
+				align-items: center;
+				svg {
+					width: 8px;
+					height: unset;
+				}
+			}
+		}
+
+	}
+
+
+
+}

@@ -1,0 +1,132 @@
+.hero {
+  width: 100%;
+}
+.hero .carousel {
+  width: 100%;
+}
+.hero .carousel .slick-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+.hero .carousel .slick-arrow.slick-prev {
+  left: 12px;
+  transform: translate(0, -50%);
+}
+.hero .carousel .slick-arrow.slick-next {
+  right: 12px;
+  transform: translate(0, -50%) rotate(180deg);
+}
+.hero .carousel .slick-dots {
+  display: none;
+}
+.hero .carousel .block {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.hero .carousel .block .content {
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  display: none;
+}
+.hero .carousel .block .content .block-title {
+  margin: 0 0 11px 0;
+  color: #fff;
+}
+.hero .carousel .block .content .block-subtitle {
+  margin: 0 0 20px 0;
+  color: var(--color-primary);
+}
+.hero .carousel .block .content .block-richtext {
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+.hero .carousel .block img {
+  width: 100%;
+  height: auto;
+  height: initial;
+}
+.hero .carousel .block img.mobile {
+  display: none;
+}
+@media screen and (max-width: 750px) {
+  .hero .page-width {
+    padding: 0;
+  }
+  .hero .carousel .slick-arrow {
+    width: 20px;
+    height: 20px;
+  }
+  .hero .carousel .slick-arrow.slick-prev {
+    transform: rotate(-90deg);
+    left: calc(50% - 80px);
+  }
+  .hero .carousel .slick-arrow.slick-next {
+    transform: rotate(90deg);
+    right: calc(50% - 80px);
+  }
+  .hero .carousel .slick-arrow {
+    top: auto;
+    bottom: -5px;
+  }
+  .hero .carousel .slick-dots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 0;
+    margin: 24px 0 0 0;
+  }
+  .hero .carousel .slick-dots li {
+    list-style: none;
+    line-height: 1;
+  }
+  .hero .carousel .slick-dots li button {
+    border: none;
+    outline: none;
+    padding: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    font-size: 0;
+    text-indent: -999px;
+    background: #D9D9D9;
+    opacity: 0.2;
+    line-height: 1;
+  }
+  .hero .carousel .slick-dots li.slick-active button {
+    opacity: 1;
+    background: var(--color-primary);
+  }
+  .hero .carousel .block {
+    height: auto;
+    height: initial;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero .carousel .block .content {
+    text-align: center;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+  .hero .carousel .block .content .btn-flex {
+    justify-content: center;
+  }
+  .hero .carousel .block img {
+    display: none;
+  }
+  .hero .carousel .block img.mobile {
+    display: block;
+  }
+}
+@media screen and (min-width: 750px) {
+  .hero .carousel .slick-arrow {
+    background: url("icon-chev-white.svg") no-repeat center center/10px var(--color-primary);
+  }
+}

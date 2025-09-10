@@ -1,0 +1,106 @@
+{% assign ss = section.settings %}
+
+{% if ss.product != blank %}
+	{{ 'section-product-feature.css' | asset_url | stylesheet_tag }}
+	<section class="section-product-feature" id="{{section.id}}">
+		
+		<div class="page-width">
+
+			<div class="content">
+				
+				<h2>{{ ss.title | default: ss.product.title }}</h2>
+
+				{% if ss.product.description != blank or ss.desc != blank %}
+					<p>{{ ss.desc | default: ss.product.description }}</p>
+				{% endif %}
+
+				{% if ss.link_title != blank %}
+					<div class="btn-flex">
+						<a href="{{ ss.product.url }}" aria-label="{{ ss.product.title | escape }}">
+							{{- ss.link_title -}}
+							{% render 'icon-arrow-right' %}
+						</a>
+					</div>
+				{% endif %}
+
+			</div>
+
+		</div>
+
+	</section>
+{% endif %}
+
+{% style %}
+	#{{section.id}} {
+		{% if ss.image != blank %}
+			background: url('{{ ss.image | img_url: '' }}') no-repeat center center / cover;
+		{% endif %}
+	}
+	@media screen and (max-width: 1024px) {
+		#{{section.id}} {
+			{% if ss.image-m != blank %}
+				background-image: url('{{ ss.image-m | img_url: '' }}');
+			{% else %}
+				background-image: url('{{ ss.image | img_url: '' }}');
+			{% endif %}
+		}
+	}
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Product [featured]",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+			"type": "product",
+			"id": "product",
+			"label": "Product"
+		},
+		{
+			"type": "image_picker",
+			"id": "image",
+			"label": "Image (desktop)",
+			"info": "Recommended size: 1920x300"
+		},
+		{
+			"type": "image_picker",
+			"id": "image-m",
+			"label": "Image (mobile)",
+			"info": "Recommended size: 500x500"
+		},
+		{
+			"type": "text",
+			"id": "title",
+			"label": "Title",
+			"info": "Leave blank to use product title"
+		},
+		{
+			"type": "inline_richtext",
+			"id": "desc",
+			"label": "Desc",
+			"info": "Leave blank to use product desc"
+		},
+		{
+			"type": "text",
+			"id": "link_title",
+			"label": "Link title"
+		}
+        
+    ],
+
+    "templates": ["collection"],
+
+    "presets" : [
+        {
+            "name": "Product [featured]"
+        }
+    ]
+
+  }
+{% endschema %}

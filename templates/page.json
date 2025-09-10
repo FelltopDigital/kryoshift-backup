@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "disable_content": false,
+        "font_size": 3,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_banner_rwg3TU": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_BCYcN8": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 4,
+            "font_size": 3,
+            "title": "YOUR SYSTEM. YOUR WAY."
+          }
+        },
+        "richtext_QJXxkG": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Choose your platform to customise a KryoShift PC that’s performance-tuned, compatibility-checked, and built for serious play.<\/p>"
+          }
+        },
+        "btn_jTqDkn": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/intel-button_2.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/intel-custom-build"
+          }
+        },
+        "btn_haBPwc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/amd-button_2.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BCYcN8",
+        "richtext_QJXxkG",
+        "btn_jTqDkn",
+        "btn_haBPwc"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/intel-amd-background.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 200,
+        "padding-bottom": 200,
+        "padding-top-m": 40,
+        "padding-bottom-m": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_rwg3TU"
+  ]
+}

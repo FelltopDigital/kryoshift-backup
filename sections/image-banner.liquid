@@ -1,0 +1,268 @@
+{% assign ss = section.settings %}
+{% assign hasBtns = false %}
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+
+<section class="section-image-banner {% if ss.enable_corner %}enable_corner{% endif %}" id="{{section.id}}">
+
+	{% if section.blocks.size > 0 %}
+		
+		<div class="page-width">
+			
+			<div class="content">
+
+				<div class="custom-box">
+				
+					{% for block in section.blocks %}
+
+						{% assign bs = block.settings %}
+
+						{% case block.type %}
+
+							{% when 'heading' %}
+
+							{% if bs.title != blank %}
+								<h{{bs.heading_tag}} class="h{{bs.font_size}} block-title">{{ bs.title }}</h{{bs.heading_tag}}>
+							{% endif %}
+
+
+							{% when 'richtext' %}
+
+							{% if bs.richtext != blank %}
+								<div class="rte block-richtext">{{bs.richtext}}</div>
+							{% endif %}
+
+							{% when 'btn' %}
+								{% assign hasBtns = true %}
+
+						{% endcase %}
+
+					{% endfor %}
+
+					{% if hasBtns %}
+						<div class="btn-flex jcenter">
+							{% for block in section.blocks %}
+								{% assign bs = block.settings %}
+								{% case block.type %}
+									{% when 'btn' %}
+									{% if bs.url != blank %}
+										<a href="{{bs.url}}" {% if bs.url contains 'https' %}target="_blank"{% endif %} class="button">
+											{% if bs.image != blank %}
+												{% render 'image', image: bs.image %}
+											{% else %}
+												{{bs.label}}
+											{% endif %}
+										</a>
+									{% endif %}
+								{% endcase %}
+							{% endfor %}
+						</div>
+					{% endif %}
+
+				</div>
+
+			</div>
+
+		</div>
+
+	{% endif %} 
+
+</section>
+
+{% style %}
+
+	#{{section.id}} {
+		{% if ss.image != blank %}
+			background: url('{{ ss.image | img_url: '' }}') no-repeat center center / cover;
+		{% endif %}
+		padding-top: {{ss.padding-top}}px;
+		padding-bottom: {{ss.padding-bottom}}px;
+	}
+
+	#{{section.id}} .content {
+		background: {{ss.color}};
+	}
+
+	#{{section.id}} .content *:not(.button){
+		color: {{ss.text-color}};
+	}
+
+	@media screen and (max-width: 750px) {
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top-m}}px;
+			padding-bottom: {{ss.padding-bottom-m}}px;
+		}
+
+	}
+
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Image with text",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Background image",
+           	"info": "Recommened size: 1920x800. Image will fill available area."
+        },
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Background color"
+        },
+        {
+            "type": "color",
+            "id": "text-color",
+            "label": "Text color"
+        },
+        {
+			"type": "checkbox",
+			"id": "enable_corner",
+			"default": true,
+			"label": "Enable fold",
+			"info": "Gives the sense of a fold at the bottom right."
+		},
+		{
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "heading",
+            "name": "Heading",
+            "settings": [
+                
+		        {
+		            "type": "range",
+		            "id": "heading_tag",
+		            "min": 1,
+		            "max": 6,
+		            "step": 1,
+		            "label": "Title heading tag",
+		            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+		            "default": 6
+		        },
+		        {
+		            "type": "range",
+		            "id": "font_size",
+		            "min": 1,
+		            "max": 6,
+		            "step": 1,
+		            "label": "Font size",
+		            "info": "1 being the largest. 6 being the smallest.",
+		            "default": 4
+		        },
+		        {
+		            "type": "textarea",
+		            "id": "title",
+		            "label": "Title"
+		        }
+
+            ]
+
+        },
+
+        {
+            "type": "richtext",
+            "name": "Richtext",
+            "settings": [
+                
+		        {
+		            "type": "richtext",
+		            "id": "richtext",
+		            "label": "Richtext"
+		        }
+
+            ]
+
+        },
+
+        {
+            "type": "btn",
+            "name": "Button",
+            "settings": [
+                
+		        {
+		            "type": "image_picker",
+		            "id": "image",
+		            "label": "Image"
+		        },
+		        {
+		            "type": "text",
+		            "id": "label",
+		            "label": "Label",
+		            "info": "Image above takes priority if set."
+		        },
+		        {
+		            "type": "url",
+		            "id": "url",
+		            "label": "URL"
+		        }
+
+            ]
+
+        }
+
+    ],
+
+    "presets" : [
+        {
+            "name": "Image with text"
+        }
+    ]
+
+  }
+{% endschema %}

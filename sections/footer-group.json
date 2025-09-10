@@ -1,0 +1,97 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "multicolumn_fx7d7G": {
+      "type": "multicolumn",
+      "blocks": {
+        "block_qhUJpE": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/perform.png",
+            "title": "Built for Performance",
+            "desc": "Every KryoShift PC is engineered to handle today’s most demanding games.",
+            "url": ""
+          }
+        },
+        "block_L6AKB9": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Group.png",
+            "title": "Tested & Ready",
+            "desc": "All systems are stress-tested for stability and shipped ready to play.",
+            "url": ""
+          }
+        },
+        "block_FnQGPU": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/premium-compoments-1.png",
+            "title": "Premium Components",
+            "desc": "We only use trusted, high-quality parts from leading global brands.",
+            "url": ""
+          }
+        },
+        "block_fLRAwQ": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/uk-3.png",
+            "title": "Custom-Built in the UK",
+            "desc": "Each PC is hand-built and quality-checked by our in-house team.",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_qhUJpE",
+        "block_L6AKB9",
+        "block_FnQGPU",
+        "block_fLRAwQ"
+      ],
+      "settings": {
+        "heading_tag": 6,
+        "font_size": 6,
+        "title": "",
+        "text-alignment": "text-align-center",
+        "padding-top": 65,
+        "padding-bottom": 55,
+        "padding-top-m": 0,
+        "padding-bottom-m": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "image": "shopify://shop_images/Group_2.svg",
+        "desc": "<strong>Manufacturer of premium custom gaming PCs. Personalise yours with our powerful configurator</strong>",
+        "nav": "support",
+        "nav-title": "Support",
+        "nav2": "info",
+        "nav-title2": "Info",
+        "nav3": "legal",
+        "nav-title3": "Legal",
+        "email": "Support@kryoshift.com",
+        "tel": "0333 090 9501",
+        "enable_hours": true,
+        "nl-title": "Newsletter",
+        "enable_newsletter": true,
+        "copyright": "© 2025 Kryoshift Ltd. Registered in England and Wales (Company No. 16106524).Registered office: 20 Wenlock Road, London, N1 7GU, United Kingdom.",
+        "legal-nav": "legal-footer-nav",
+        "enable_icons": true
+      }
+    }
+  },
+  "order": [
+    "multicolumn_fx7d7G",
+    "footer"
+  ]
+}

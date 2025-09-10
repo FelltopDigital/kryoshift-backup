@@ -1,0 +1,68 @@
+{%- assign pm = product.metafields -%}
+
+<a href="{{ product.url }}" aria-label="{{ product.title | escape }}" class="product-card-grid">
+
+	{%- if pm.card.badge != blank -%}
+		<span class="badge">{{ pm.card.badge }}</span>
+	{%- endif -%}
+
+	<div class="media-container">
+		{%- if pm.brand.logo != blank -%}
+			{% render 'image', image: pm.brand.logo.value.logo.value, class: 'brand-logo' %}
+		{%- endif -%}
+		{% if product.featured_image != blank %}
+			{% render 'image', image: product.featured_image, class: 'featured-image' %}
+		{% endif %}
+		{% if settings.grid-card-bg != blank %}
+			{% render 'image', image: settings.grid-card-bg, class: 'card_bg' %}
+		{% endif %}
+	</div>
+
+	<div class="meta">
+		
+		<div class="meta-start">
+			
+			<div class="p-title">{{ product.title }}</div>
+
+			<div class="p-price">
+				{% if product.price_varies %}
+					<span>from</span>
+				{% endif %}
+				<div class="price">{{ product.price_min | money_without_trailing_zeros }}</div>
+				<span>inc. vat</span>
+			</div>
+
+			{%- if pm.usp.list != blank -%}
+				<div class="usp-list">
+
+					{%- if pm.usp.list != blank -%}
+						{% for value in pm.usp.list.value %}
+							<p>{{ value | newline_to_br | replace: '<br />', '</p><p>' }}</p>
+						{% endfor %}
+					{%- endif -%}
+
+				</div>
+			{%- endif -%}
+
+			<div class="order-usps">
+				<div>
+					{% render 'icon-buynowpaylater' %}
+					<span>Buy Now, Pay Later</span>
+				</div>
+				{% unless pm.custom.exclude_from_next_day_delivery %}
+					<div>
+						{% render 'icon-delivery' %}
+						<span>Next Day Despatch Available</span>
+					</div>
+				{% endunless %}
+			</div>
+
+		</div>
+
+		<div class="btn-flex">
+			<div class="button">{{ button_label | default: 'View product' }}</div>
+		</div>
+
+	</div>
+
+</a>

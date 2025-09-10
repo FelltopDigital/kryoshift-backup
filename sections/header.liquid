@@ -1,0 +1,99 @@
+{% assign ss = section.settings %}
+
+<header class="site-header">
+	
+	<div class="page-width">
+		
+		<div class="header-flex">
+
+			<div class="menu-toggle j-menu-toggle">
+				<span></span>
+			</div>
+			
+			{% if settings.logo != blank %}
+				<a href="/" class="logo">
+					{% render 'image', image: settings.logo %}
+				</a>
+			{% endif %}
+
+			{% if ss.nav != blank %}
+				<nav>
+					<ul>
+						{% for link in linklists[ss.nav].links %}
+							<li>
+								<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+							</li>
+						{% endfor %}
+					</ul>
+				</nav>
+			{% endif %}
+
+			<div class="controls">
+				{% if ss.secondary_nav != blank %}
+					<nav>
+						<ul>
+							{% for link in linklists[ss.secondary_nav].links %}
+								<li>
+									<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+								</li>
+							{% endfor %}
+						</ul>
+					</nav>
+				{% endif %}
+				<div class="cart-icon {% if cart.items.size > 0 %}active{% endif %}">
+					<a href="/cart"></a>
+				</div>
+			</div>
+
+		</div>
+
+		<div class="device-menu">
+			<nav>
+				<ul>
+					{% if ss.nav != blank %}
+						{% for link in linklists[ss.nav].links %}
+							<li>
+								<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+							</li>
+						{% endfor %}
+					{% endif %}
+					{% if ss.secondary_nav != blank %}
+						{% for link in linklists[ss.secondary_nav].links %}
+							<li>
+								<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+							</li>
+						{% endfor %}
+					{% endif %}
+				</ul>
+			</nav>
+		</div>
+
+	</div>
+
+</header>
+
+{% schema %}
+  {
+    "name": "Header",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "link_list",
+            "id": "nav",
+            "label": "Primary navigation"
+        },
+        {
+            "type": "link_list",
+            "id": "secondary_nav",
+            "label": "Secondary navigation"
+        }
+        
+    ]
+
+  }
+{% endschema %}

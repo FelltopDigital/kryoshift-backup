@@ -1,0 +1,248 @@
+{% assign ss = section.settings %}
+{% assign hasBtns = false %}
+
+{% if section.blocks.size > 0 %}
+	{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+
+	<section class="section-rich-text" id="{{section.id}}">
+		
+		<div class="page-width">
+
+			<div class="content">
+
+				{% for block in section.blocks %}
+
+					{% assign bs = block.settings %}
+
+					{% case block.type %}
+
+						{% when 'heading' %}
+
+						{% if bs.title != blank %}
+							<h{{bs.heading_tag}} class="h{{bs.font_size}} block-title" data-block="block-{{block.id}}">{{ bs.title }}</h{{bs.heading_tag}}>
+						{% endif %}
+
+
+						{% when 'richtext' %}
+
+						{% if bs.richtext != blank %}
+							<div class="rte block-richtext" data-block="block-{{block.id}}">{{bs.richtext}}</div>
+						{% endif %}
+
+						{% when 'btn' %}
+							{% assign hasBtns = true %}
+
+					{% endcase %}
+
+				{% endfor %}
+
+				{% if hasBtns %}
+					<div class="btn-flex jcenter">
+						{% for block in section.blocks %}
+							{% assign bs = block.settings %}
+							{% case block.type %}
+								{% when 'btn' %}
+								{% if bs.url != blank %}
+									<a href="{{bs.url}}" {% if bs.url contains 'https' %}target="_blank"{% endif %} class="button">
+										{% if bs.image != blank %}
+											{% render 'image', image: bs.image %}
+										{% else %}
+											{{bs.label}}
+										{% endif %}
+									</a>
+								{% endif %}
+							{% endcase %}
+						{% endfor %}
+					</div>
+				{% endif %}
+
+			</div>
+
+		</div>
+
+	</section>
+
+	{% style %}
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top}}px;
+			padding-bottom: {{ss.padding-bottom}}px;
+		}
+
+		{% for block in section.blocks %}
+			{% assign bs = block.settings %}
+			{% case block.type %}
+
+				{% when 'heading' %}
+				{% if bs.color != blank %}
+					#{{ section.id}} .content [data-block="block-{{block.id}}"]{
+						color: {{bs.color}};
+					}
+				{% endif %}
+			{% endcase %}
+		{% endfor %}
+
+		@media screen and (max-width: 750px) {
+
+			#{{section.id}} {
+				padding-top: {{ss.padding-top-m}}px;
+				padding-bottom: {{ss.padding-bottom-m}}px;
+			}
+
+		}
+
+	{% endstyle %}
+
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Richtext",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "heading",
+            "name": "Heading",
+            "settings": [
+                
+		        {
+		            "type": "range",
+		            "id": "heading_tag",
+		            "min": 1,
+		            "max": 6,
+		            "step": 1,
+		            "label": "Title heading tag",
+		            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+		            "default": 6
+		        },
+		        {
+		            "type": "range",
+		            "id": "font_size",
+		            "min": 1,
+		            "max": 6,
+		            "step": 1,
+		            "label": "Font size",
+		            "info": "1 being the largest. 6 being the smallest.",
+		            "default": 4
+		        },
+		        {
+		            "type": "textarea",
+		            "id": "title",
+		            "label": "Title"
+		        },
+		        {
+		            "type": "color",
+		            "id": "color",
+		            "label": "Colour",
+		            "default": "#FFFFFF"
+		        }
+
+            ]
+
+        },
+
+        {
+            "type": "richtext",
+            "name": "Richtext",
+            "settings": [
+                
+		        {
+		            "type": "richtext",
+		            "id": "richtext",
+		            "label": "Richtext"
+		        }
+
+            ]
+
+        },
+
+        {
+            "type": "btn",
+            "name": "Button",
+            "settings": [
+                
+		        {
+		            "type": "image_picker",
+		            "id": "image",
+		            "label": "Image"
+		        },
+		        {
+		            "type": "text",
+		            "id": "label",
+		            "label": "Label",
+		            "info": "Image above takes priority if set."
+		        },
+		        {
+		            "type": "url",
+		            "id": "url",
+		            "label": "URL"
+		        }
+
+            ]
+
+        }
+
+    ],
+
+    "presets" : [
+        {
+            "name": "Richtext"
+        }
+    ]
+
+  }
+{% endschema %}

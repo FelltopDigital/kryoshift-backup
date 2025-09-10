@@ -1,0 +1,128 @@
+{% assign ss = section.settings %}
+
+{{ 'section-image-only.css' | asset_url | stylesheet_tag }}
+
+<section class="section-image-only" id="{{section.id}}">
+	
+	{% if ss.enable_container %}
+		<div class="page-width">
+	{% endif %}
+			
+		{% if ss.image != blank %}
+			{% render 'image', image: ss.image %}
+		{% endif %}
+
+		{% if ss.image_m != blank %}
+			{% render 'image', image: ss.image_m, class: 'mobile', lazyload: false %}
+		{% else %}
+			{% render 'image', image: ss.image, class: 'mobile', lazyload: false %}
+		{% endif %}
+
+	{% if ss.enable_container %}
+		</div>
+	{% endif %}
+
+</section>
+
+{% style %}
+
+	#{{section.id}} {
+		padding-top: {{ss.padding-top}}px;
+		padding-bottom: {{ss.padding-bottom}}px;
+	}
+
+	@media screen and (max-width: 750px) {
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top-m}}px;
+			padding-bottom: {{ss.padding-bottom-m}}px;
+		}
+
+	}
+
+{% endstyle %}
+
+
+{% schema %}
+  {
+    "name": "Image only",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_container",
+			"default": false,
+			"label": "Enable container"
+		},
+		{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image (desktop)",
+            "info": "Recommended size: 1920x600"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_m",
+            "label": "Image (mobile)",
+            "info": "Recommended size: 430x300"
+        },
+		{
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+        
+    ],
+
+    "presets" : [
+        {
+            "name": "Image only"
+        }
+    ]
+
+  }
+{% endschema %}

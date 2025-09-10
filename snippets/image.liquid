@@ -1,0 +1,87 @@
+{% comment %}
+  Renders an image component with best practice considered
+
+  Params:
+  - image: {object} Image object (required)
+  - placeholder: {string} Placeholder name when image is empty (optional) (default: 'hero-apparel-1') (more info about placeholders: https://www.shopify.com/uk/partners/blog/placeholder-images)
+  - no_placeholder_image: {Boolean} No placeholder when image is not defined in customiser (default: false)
+  - widths: {String} Specify custom image widths (optional) (default: '100, 150, 200, 250, 375, 640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840')
+  - class: {String} Specify custom image classes (optional) - use "rounded-corner" class for global border radius
+  - id: {String} Specify custom image ID (optional)
+  - alt: {String} Specify custom image alt tag (optional) (default: image.alt)
+  - lazyload: {boolean} Lazyload the image (optional) (default: true)
+
+  Example Usage:
+  {% render 'image', image: some_image, class: "some-class" %}
+{% endcomment %}
+
+{% liquid
+  assign image_class = class
+  assign alt = alt | default: image.alt | escape | remove: 'disable-hover:'
+
+  assign preload = false
+  assign priority = 'auto'
+  assign decoding = 'auto'
+
+  if lazyload or lazyload == null
+    assign lazyload = 'lazy'
+    assign decoding = 'async'
+  elsif lazyload == false
+    assign lazyload = 'eager'
+    assign priority = 'high'
+    assign preload = true
+  endif
+%}
+
+{% if image != blank %}
+  {% liquid
+    if widths != blank
+      assign default_widths_tag = widths
+    else
+      assign default_widths_tag = '100, 150, 200, 250, 375, 640, 750, 828, 1080, 1200, 1920, 2048, 2560, ' | append: image.width
+    endif
+
+    assign widths_tag = widths | default: default_widths_tag
+    assign image_width = widths_tag | split: ',' | last
+  %}
+
+  {%- capture default_sizes -%}
+  ((min-width: 10em) and (max-width: 20em)) 10em,((min-width: 30em) and (max-width: 40em)) 30em, (min-width: 40em) 100vw
+  {%- endcapture -%}
+  {% assign sizes_tag = sizes | default: default_sizes %}
+
+  {{
+    image
+    | image_url: width: image_width
+    | image_tag:
+      id: id,
+      alt: alt,
+      class: image_class,
+      preload: preload,
+      fetchpriority: priority,
+      decoding: decoding,
+      loading: lazyload,
+      widths: widths_tag,
+      sizes: sizes_tag
+  }}
+{% else %}
+  {% unless no_placeholder_image %}
+    {% liquid
+      assign placeholder_name = placeholder | default: 'hero-apparel-3'
+      capture placeholder_image
+        echo placeholder_name | placeholder_svg_tag | base64_encode | prepend: 'data:image/svg+xml;base64,'
+      endcapture
+    %}
+
+    <img
+      role="presentation"
+      class="{{ image_class }}"
+      src="{{ placeholder_image }}"
+      alt="{{ placeholder_name }}"
+      width="800"
+      height="800"
+      loading="{{ lazyload }}"
+      fetchpriority="{{ priority }}"
+    >
+  {% endunless %}
+{% endif %}

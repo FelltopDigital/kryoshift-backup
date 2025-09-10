@@ -1,0 +1,386 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "disable_content": true,
+        "font_size": 4,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "section_image_only_wTGyYW": {
+      "type": "section-image-only",
+      "settings": {
+        "enable_container": false,
+        "image": "shopify://shop_images/forza-banner.jpg",
+        "image_m": "shopify://shop_images/forza-banner.jpg",
+        "padding-top": 0,
+        "padding-bottom": 0,
+        "padding-top-m": 0,
+        "padding-bottom-m": 0
+      }
+    },
+    "rich_text_qJMAdT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eaNbVi": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 2,
+            "font_size": 4,
+            "title": "Forza Motorsport GAMING PCS",
+            "color": "#ffffff"
+          }
+        },
+        "heading_c3YdaU": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 3,
+            "font_size": 6,
+            "title": "BUILT FOR SPEED.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_iGNji8": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Be the last player standing in Battle Royale and Zero Build. Explore and survive in LEGO Fortnite, blast to the finish in Rocket Racing, or headline a concert with Fortnite Festival.</p>"
+          }
+        },
+        "btn_XzGMQY": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_qBB6fc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_8PkjyP": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cs-logo_771f9197-b34e-4106-880b-4d82d5d3be66.png",
+            "label": "",
+            "url": "shopify://pages/counter-strike-2"
+          }
+        },
+        "btn_YAmbmX": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/valorant-logo.png",
+            "label": "",
+            "url": "shopify://pages/valorant"
+          }
+        },
+        "btn_PKnmfa": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/minecraft-logo.png",
+            "label": "",
+            "url": "shopify://pages/minecraft"
+          }
+        },
+        "btn_WWRiW9": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/gta-logo.png",
+            "label": "",
+            "url": "shopify://pages/gta-v-gta-online"
+          }
+        },
+        "btn_zLtitP": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/apex-logo.png",
+            "label": "",
+            "url": "shopify://pages/apex-legends"
+          }
+        },
+        "btn_7fN9Xt": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cyberpunk-logo.png",
+            "label": "",
+            "url": "shopify://pages/cyberpunk-2077"
+          }
+        },
+        "btn_HBhaQF": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        },
+        "btn_LpNXac": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eaNbVi",
+        "heading_c3YdaU",
+        "richtext_iGNji8",
+        "btn_XzGMQY",
+        "btn_qBB6fc",
+        "btn_8PkjyP",
+        "btn_YAmbmX",
+        "btn_PKnmfa",
+        "btn_WWRiW9",
+        "btn_zLtitP",
+        "btn_7fN9Xt",
+        "btn_HBhaQF",
+        "btn_LpNXac"
+      ],
+      "settings": {
+        "padding-top": 70,
+        "padding-bottom": 80,
+        "padding-top-m": 30,
+        "padding-bottom-m": 40
+      }
+    },
+    "section_spotlight_block_pdMfyt": {
+      "type": "section-spotlight-block",
+      "blocks": {
+        "heading_BH8rzb": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "PRECISION UNDER PRESSURE.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_VqRNEy": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Every corner, drift, and brake point matters. Our Forza-ready PCs deliver ultra-low latency for sim racers chasing milliseconds.</p>"
+          }
+        },
+        "heading_yRdmwT": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "REALISM ON FULL DISPLAY.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_bXJ9we": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Max out visuals across cockpit views, weather effects, and high-speed physics. Designed to push your GPU without breaking thermal limits.</p>"
+          }
+        },
+        "heading_DEx38B": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "NO STUTTER. JUST SPEED.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_L3dkkt": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>High FPS ensures smooth car control during pack racing or online events. Never lose a lap to system lag again.</p>"
+          }
+        },
+        "heading_4EEqzM": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "PERFECT FOR SIM SETUPS.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_jpVRwQ": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Our rigs pair effortlessly with steering wheels, pedals, triple monitors, and VR — no dropped frames, no input delay.</p>"
+          }
+        },
+        "heading_tF8HcF": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "STREAM EVERY LAP.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_EHEcT8": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Share your racing lines live with clean OBS performance, even during 4K replays. Built for creators and competitors alike.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BH8rzb",
+        "richtext_VqRNEy",
+        "heading_yRdmwT",
+        "richtext_bXJ9we",
+        "heading_DEx38B",
+        "richtext_L3dkkt",
+        "heading_4EEqzM",
+        "richtext_jpVRwQ",
+        "heading_tF8HcF",
+        "richtext_EHEcT8"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Screenshot_2025-06-08_at_20.54.38.png",
+        "image-position": "",
+        "padding-top": 0,
+        "padding-bottom": 85,
+        "padding-top-m": 0,
+        "padding-bottom-m": 30
+      }
+    },
+    "section_product_grid_rgPUD9": {
+      "type": "section-product-grid",
+      "blocks": {
+        "product_9EqAYt": {
+          "type": "product",
+          "settings": {
+            "product": "filter-test-3"
+          }
+        },
+        "product_tfE4yp": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-ryzen-7-9800x3d-32gb-2tb-nvidia-5080"
+          }
+        },
+        "product_4fGdb4": {
+          "type": "product",
+          "settings": {
+            "product": "kryoshift-amd-9950x-64gb-4tb-nvidia-rtx-5090"
+          }
+        }
+      },
+      "block_order": [
+        "product_9EqAYt",
+        "product_tfE4yp",
+        "product_4fGdb4"
+      ],
+      "settings": {
+        "heading_tag": 3,
+        "font_size": 4,
+        "title": "Our recommendations",
+        "block-gap": 10,
+        "button_label": "View this PC",
+        "sub_heading_tag": 6,
+        "sub_font_size": 4,
+        "subtitle": "Can’t find the right PC?",
+        "foot_button_label": "Explore Range",
+        "foot_button_url": "shopify://collections/pre-built-pcs",
+        "padding-top": 0,
+        "padding-bottom": 80,
+        "padding-top-m": 0,
+        "padding-bottom-m": 40
+      }
+    },
+    "image_banner_ykpbXj": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_dhF9A7": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "What’s Your Game?"
+          }
+        },
+        "richtext_rFpHTq": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Select your favourite games to view our recommendations for the best pre-built PC for you. </p>"
+          }
+        },
+        "btn_R9EyDd": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/cod-logo.png",
+            "label": "",
+            "url": "shopify://pages/call-of-duty"
+          }
+        },
+        "btn_n74xKw": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/fortnite-logo.png",
+            "label": "",
+            "url": "shopify://pages/fortnite"
+          }
+        },
+        "btn_nrwig3": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/forza-logo.png",
+            "label": "",
+            "url": "shopify://pages/forza-motorsport"
+          }
+        },
+        "btn_XKCdGF": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/microsoft-flight-logo.png",
+            "label": "",
+            "url": "shopify://pages/microsoft-flight-simulator"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dhF9A7",
+        "richtext_rFpHTq",
+        "btn_R9EyDd",
+        "btn_n74xKw",
+        "btn_nrwig3",
+        "btn_XKCdGF"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/video-bg_cd15308f-2294-4f4b-936d-8d592b9fe544.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 100,
+        "padding-bottom": 100,
+        "padding-top-m": 50,
+        "padding-bottom-m": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_image_only_wTGyYW",
+    "rich_text_qJMAdT",
+    "section_spotlight_block_pdMfyt",
+    "section_product_grid_rgPUD9",
+    "image_banner_ykpbXj"
+  ]
+}

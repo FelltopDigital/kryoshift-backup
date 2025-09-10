@@ -1,0 +1,59 @@
+.image-text-blocks .section-title {
+  text-align: center;
+  margin: 0 0 38px 0;
+}
+.image-text-blocks .blocks {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -30px;
+}
+.image-text-blocks .blocks .block {
+  margin: 0 30px;
+  width: calc(50% - 60px);
+}
+.image-text-blocks .blocks .block .media {
+  width: 100%;
+  position: relative;
+  padding-top: 56.25%;
+  margin: 0 0 40px 0;
+}
+.image-text-blocks .blocks .block .media img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fot: cover;
+}
+.image-text-blocks .blocks .block .block-title {
+  margin: 0 0 12px 0;
+}
+.image-text-blocks .blocks .block .block-ov {
+  margin: 0 0 20px 0;
+  padding-right: 60px;
+}
+@media screen and (max-width: 1024px) {
+  .image-text-blocks .blocks {
+    margin: 0;
+  }
+  .image-text-blocks .blocks .block {
+    margin: 0 0 40px 0;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 750px) {
+  .image-text-blocks .blocks .block .block-title {
+    padding: 0 20px;
+  }
+  .image-text-blocks .blocks .block .block-ov {
+    padding: 0 20px;
+  }
+  .image-text-blocks .blocks .block .btn-flex {
+    width: 100%;
+    padding: 0 20px;
+  }
+  .image-text-blocks .blocks .block .btn-flex .button {
+    width: 100%;
+    text-align: center;
+  }
+}

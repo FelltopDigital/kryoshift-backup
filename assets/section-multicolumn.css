@@ -1,0 +1,77 @@
+.multi-columns {
+  width: 100%;
+}
+.multi-columns .section-title {
+  margin: 0 0 20px 0;
+}
+.multi-columns .blocks {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.multi-columns .blocks .block {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  padding: 24px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+}
+.multi-columns .blocks .block img {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.multi-columns .blocks .block div .block-title {
+  margin: 0 0 6px 0;
+  font-size: var(--base);
+  font-family: var(--font-heading-family);
+}
+.multi-columns .blocks .block div p:not(.block-title) {
+  margin: 0;
+  font-size: var(--xs);
+}
+@media screen and (max-width: 1024px) {
+  .multi-columns .page-width {
+    padding: 0;
+  }
+  .multi-columns .blocks {
+    gap: 0;
+  }
+  .multi-columns .blocks .block {
+    text-align: center;
+    gap: 0;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 0;
+    border-left: none;
+  }
+  .multi-columns .blocks .block:last-child {
+    border-right: none;
+  }
+  .multi-columns .blocks .block img {
+    margin-bottom: 4px;
+    display: block;
+  }
+}
+@media screen and (max-width: 1024px) and (max-width: 750px) {
+  .multi-columns .blocks {
+    flex-wrap: wrap;
+  }
+  .multi-columns .blocks .block {
+    width: 50%;
+    padding: 20px;
+    flex: initial;
+    border-bottom: none;
+  }
+}
+@media screen and (max-width: 750px) {
+  .multi-columns .blocks .block div .block-title {
+    font-size: var(--xs);
+  }
+  .multi-columns .blocks .block div p:not(.block-title) {
+    font-size: var(--xxxs);
+  }
+}

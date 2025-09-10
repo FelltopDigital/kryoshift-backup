@@ -1,0 +1,306 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "disable_content": true,
+        "font_size": 4,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "section_support_quick_links_hJMaak": {
+      "type": "section-support-quick-links",
+      "blocks": {
+        "block_bqcECx": {
+          "type": "block",
+          "settings": {
+            "title": "Contact Us",
+            "url": "shopify:\/\/pages\/contact-us"
+          }
+        },
+        "block_7CVBe7": {
+          "type": "block",
+          "settings": {
+            "title": "About Us",
+            "url": "shopify:\/\/pages\/about-us"
+          }
+        },
+        "block_iGMBpK": {
+          "type": "block",
+          "settings": {
+            "title": "Why buy from us",
+            "url": "shopify:\/\/pages\/why-buy-from-us"
+          }
+        },
+        "block_PpzxdC": {
+          "type": "block",
+          "settings": {
+            "title": "FAQ",
+            "url": "shopify:\/\/pages\/faq"
+          }
+        },
+        "block_tGrQtV": {
+          "type": "block",
+          "settings": {
+            "title": "Warranty",
+            "url": "shopify:\/\/pages\/warranty"
+          }
+        },
+        "block_8bbRDj": {
+          "type": "block",
+          "settings": {
+            "title": "Returns",
+            "url": "shopify:\/\/pages\/return-policy"
+          }
+        },
+        "block_LtG39x": {
+          "type": "block",
+          "settings": {
+            "title": "Delivery",
+            "url": "shopify:\/\/pages\/delivery"
+          }
+        },
+        "block_Lnb3jq": {
+          "type": "block",
+          "settings": {
+            "title": "Privacy and cookies",
+            "url": "shopify:\/\/pages\/privacy-and-cookies"
+          }
+        },
+        "block_xgYArt": {
+          "type": "block",
+          "settings": {
+            "title": "Business terms",
+            "url": "shopify:\/\/pages\/t-c-b2b-customers"
+          }
+        },
+        "block_BCULAY": {
+          "type": "block",
+          "settings": {
+            "title": "Consumer Terms",
+            "url": "shopify:\/\/pages\/t-c-consumers"
+          }
+        },
+        "block_FiabJh": {
+          "type": "block",
+          "settings": {
+            "title": "Complaints",
+            "url": "shopify:\/\/pages\/complaints"
+          }
+        },
+        "block_rNgCVD": {
+          "type": "block",
+          "settings": {
+            "title": "Payment Info",
+            "url": "shopify:\/\/pages\/payment-and-security-policy"
+          }
+        },
+        "block_8Nah7W": {
+          "type": "block",
+          "settings": {
+            "title": "Our Build Process & Quality Standards",
+            "url": "shopify:\/\/pages\/stylesheet"
+          }
+        },
+        "block_aLAGtj": {
+          "type": "block",
+          "settings": {
+            "title": "Terms and Conditions",
+            "url": "shopify:\/\/pages\/terms-and-conditions"
+          }
+        }
+      },
+      "block_order": [
+        "block_bqcECx",
+        "block_7CVBe7",
+        "block_iGMBpK",
+        "block_PpzxdC",
+        "block_tGrQtV",
+        "block_8bbRDj",
+        "block_LtG39x",
+        "block_Lnb3jq",
+        "block_xgYArt",
+        "block_BCULAY",
+        "block_FiabJh",
+        "block_rNgCVD",
+        "block_8Nah7W",
+        "block_aLAGtj"
+      ],
+      "settings": {
+        "heading_tag": 1,
+        "font_size": 4,
+        "title": "Help & Support",
+        "block-style": "",
+        "padding-top": 0,
+        "padding-bottom": 50,
+        "padding-top-m": 0,
+        "padding-bottom-m": 35
+      }
+    },
+    "rich_text_qJMAdT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eaNbVi": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 2,
+            "font_size": 4,
+            "title": "WHY KRYOSHIFT",
+            "color": "#ffffff"
+          }
+        },
+        "heading_c3YdaU": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 3,
+            "font_size": 6,
+            "title": "Built for Gamers. Trusted by Performance Enthusiasts.",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_iGNji8": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>At KryoShift, we don’t just build PCs — we craft high-performance machines engineered for power, precision, and style. Whether you’re gaming, streaming, or creating, our systems are rigorously tested and backed by a team who live and breathe PC performance.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eaNbVi",
+        "heading_c3YdaU",
+        "richtext_iGNji8"
+      ],
+      "settings": {
+        "padding-top": 0,
+        "padding-bottom": 80,
+        "padding-top-m": 0,
+        "padding-bottom-m": 40
+      }
+    },
+    "section_spotlight_block_pdMfyt": {
+      "type": "section-spotlight-block",
+      "blocks": {
+        "heading_BH8rzb": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "Extreme Gaming Power",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_VqRNEy": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Built to crush the latest AAA titles with high FPS and unbeatable performance — no compromises.<\/p>"
+          }
+        },
+        "heading_yRdmwT": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "Precision Engineered Builds",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_bXJ9we": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Every KryoShift PC is hand-assembled, cable-managed, and quality-tested by experts for rock-solid reliability.<\/p>"
+          }
+        },
+        "heading_DEx38B": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 6,
+            "title": "Built Your Way",
+            "color": "#3f95ff"
+          }
+        },
+        "richtext_L3dkkt": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Customise your rig with our advanced configurator — choose every detail and make it truly yours.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BH8rzb",
+        "richtext_VqRNEy",
+        "heading_yRdmwT",
+        "richtext_bXJ9we",
+        "heading_DEx38B",
+        "richtext_L3dkkt"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/cod-content.jpg",
+        "image-position": "",
+        "padding-top": 0,
+        "padding-bottom": 85,
+        "padding-top-m": 0,
+        "padding-bottom-m": 30
+      }
+    },
+    "image_banner_ykpbXj": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_dhF9A7": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 6,
+            "font_size": 4,
+            "title": "YOUR SYSTEM. YOUR WAY."
+          }
+        },
+        "richtext_rFpHTq": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Choose your platform to customise a KryoShift PC that’s performance-tuned, compatibility-checked, and built for serious play.<\/p>"
+          }
+        },
+        "btn_R9EyDd": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/intel-button_2.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/intel-custom-build"
+          }
+        },
+        "btn_n74xKw": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/amd-button_2.png",
+            "label": "",
+            "url": "shopify:\/\/pages\/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dhF9A7",
+        "richtext_rFpHTq",
+        "btn_R9EyDd",
+        "btn_n74xKw"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/intel-amd-background.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 100,
+        "padding-bottom": 100,
+        "padding-top-m": 50,
+        "padding-bottom-m": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_support_quick_links_hJMaak",
+    "rich_text_qJMAdT",
+    "section_spotlight_block_pdMfyt",
+    "image_banner_ykpbXj"
+  ]
+}

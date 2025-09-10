@@ -1,0 +1,379 @@
+{% assign ss = section.settings %}
+{% assign config_cats = settings.configurator_categories | split: "," %}
+{{ 'section-configurator.css' | asset_url | stylesheet_tag }}
+{%- assign processor_type = page.metafields.custom.processor_type.value -%}
+{%- assign processor_type_lowercase = processor_type | downcase -%}
+{%- assign master_product_id = page.metafields.custom.master_product -%}
+
+{% comment %}Use logo as default placeholder - will be replaced by JavaScript{% endcomment %}
+{% assign case_placeholder = ss.configurator_logo | img_url: '600x' %}
+
+<div class="section-configurator">
+  <div class="section-configurator__inner page-width scroll-trigger animate--fade-in">
+    <div class="section-configurator__popup-overlay-wrapper hide-popup">
+      <div class="section-configurator__popup-overlay">
+        <div class="section-configurator__popup-overlay-inner">
+          <h3>Checking your specifications</h3> 
+          <p class="section-configurator__popup-overlay-incompatible-components"></p>
+          <p>Please note that the configuration you have selected is not compatible. To proceed please make some changes to your configuration.</p>
+          <button id="make-changes-button">Make Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="hidden" id="master-product-id" value="{{ master_product_id }}" />
+
+    <!-- Left column -->
+    <div class="section-configurator__left">
+      <div class="section-configurator__left-header">
+      
+      <h1>Configure your PC</h1>
+      </div>
+
+      <div class="section-configurator__left-image">
+        <img src="{{ case_placeholder }}" alt="Case" />
+      </div>
+
+      <div class="section-configurator__left-price">
+        <p class="total-price">Total Price:</p>
+        <p class="price-tag">£<span>0.00</span> inc. vat</p>
+        <button id="proceed-button">Proceed to order summary</button>
+        <div class="device-links">
+        	<a href="{{ page.url }}">Reset Build</a>
+        	{% if ss.finance_url != blank %}
+        		<a href="{{ss.finance_url}}">Finance</a>
+        	{% endif %}
+        </div>
+      </div>
+
+      <div class="section-configurator__left-tags">
+        {% for block in section.blocks %}
+          {% if block.type == "config_meta_block" %}
+            <div>
+              {% case block.settings.meta_icon %}
+                {% when "van" %}
+                  <img src="{{ 'van-icon.png' | asset_url }}" alt="Van Icon" />
+                {% when "headphones" %}
+                  <img src="{{ 'headphone-icon.png' | asset_url }}" alt="Headphone Icon" />
+                {% when "clock" %}
+                  <img src="{{ 'time-icon.png' | asset_url }}" alt="Time Icon" />
+                {% when "padlock" %}
+                  <img src="{{ 'lock-icon.png' | asset_url }}" alt="Padlock Icon" />
+              {% endcase %}
+              <p>{{ block.settings.meta_text }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="section-configurator__left-reset">
+        <button id="reset-configurator">
+          <img src="{{ 'reset-icon.png' | asset_url }}" alt="Reset Icon" />
+          <span>Reset your build</span>
+        </button>
+        {% if ss.show_finance_options and ss.finance_text != blank %}
+	        <p>{{ ss.finance_text }}</p>
+          {% if ss.finance_url != blank %}
+            <p>
+              <a href="{{ss.finance_url}}">view finance options</a>
+            </p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="section-configurator__right">
+      <div class="section-configurator__right-header">
+        <h3>PC Specs</h3>
+        <img src="{{ ss.configurator_logo | img_url: 'master' }}" alt="Configurator Logo" />
+      </div>
+
+      <div class="section-configurator__form">
+
+        {% comment %} {% assign component_types = "PSU,Motherboard,CPU,Cooler,DRAM,GPU,SSD,GPU Support,Operating System,Case Fans,Networking" | split: "," %} {% endcomment %}
+        {% assign component_types = config_cats %}
+
+        <div class="section-configurator__form-section" data-component="Case">
+          <span class="case-carousel-title"></span>
+          <p><span>Select</span> Case</p>
+          <div class="section-configurator__form-section-inner case">
+            <div class="section-configurator__select case">
+
+              <div class="case-carousel">
+              	{% paginate collections.all.products by 500 %}
+	                {% for product in collections.all.products %}
+	                  {% assign variant = product.selected_or_first_available_variant %}
+	                  {% if product.type == "Case" and variant.available %}
+	                    <div class="item" 
+	                      data-title="{{ product.title }}" 
+	                      data-price="{{ variant.price | money_without_currency }}"
+	                      data-image="{{ product.images[0] | img_url: 'master' }}"
+                        data-sku="{{ product.variants.first.sku }}"
+	                      data-variant-id="{{ variant.id }}">
+	                      {% render 'image', image: product.images[0], widths: '120' %}
+	                      <p>{{ product.title }}</p>
+	                    </div>
+	                  {% endif %}
+	                {% endfor %}
+                {% endpaginate %}
+              </div>
+
+              <p class="error-message error-message--hidden">Not available with the chosen <span></span></p>
+            </div>
+          </div>
+        </div>
+
+        {% for block in section.blocks %}
+
+        	{% case block.type %}
+
+        		{% when 'collection' %}
+
+        			{% assign bs = block.settings %}
+
+        				{% if bs.collection != blank %}
+
+        					{% assign b_collection = bs.collection %}
+
+        					<div class="section-configurator__form-section" data-component="{{ b_collection.title }}">
+					            <p>{{ b_collection.title }}</p>
+					            <div class="section-configurator__form-section-outer">
+					              <div class="section-configurator__form-section-inner">
+					                <div class="section-configurator__select">
+
+					                  <select class="section-configurator__native-select">
+					                    <option selected disabled>Required</option>
+
+                                {% paginate collections[b_collection].products by 2000 %}	
+                                  {% for product in collections[b_collection].products %}
+                                    {%- assign product_processor_type_lowercase = product.metafields.custom.processor.value | downcase -%}
+                                    {% assign variant = product.selected_or_first_available_variant %}
+                                    {% if product.type == b_collection.title and variant.available and product_processor_type_lowercase == processor_type_lowercase %}
+                                      <option 
+                                        data-sku="{{ product.variants.first.sku }}"
+                                        {% if b_collection.title == "Motherboard" %}
+                                          data-ssd="{{ product.metafields.custom.ssd_slots }}"
+                                          data-ram="{{ product.metafields.custom.ram_slots }}"
+                                        {% endif %}
+                                        data-price="{{ variant.price | money_without_currency }}"
+                                        data-variant-id="{{ variant.id }}"
+                                      >
+                                        {{ product.title }}
+                                      </option>
+                                    {% elsif product.type == b_collection.title and variant.available and product_processor_type_lowercase == blank %}
+                                      <option 
+                                        data-sku="{{ product.variants.first.sku }}"
+                                        {% if b_collection.title == "Motherboard" %}
+                                          data-ssd="{{ product.metafields.custom.ssd_slots }}"
+                                          data-ram="{{ product.metafields.custom.ram_slots }}"
+                                        {% endif %}
+                                        data-price="{{ variant.price | money_without_currency }}"
+                                        data-variant-id="{{ variant.id }}"
+                                      >
+                                        {{ product.title }}
+                                      </option>
+                                    {% endif %}
+                                  {% endfor %}
+                                {% endpaginate %}
+
+                            </select>
+
+				                  <div class="section-configurator__custom-select">
+				                    <div class="section-configurator__custom-select__trigger">
+				                      <div>Required</div>
+				                    </div>
+				                    <div class="section-configurator__custom-select__options">
+
+				                      {% assign sorted_products = collections[b_collection].products | sort: 'price' %}
+
+				                      {% for product in sorted_products %}
+				                        {%- assign product_processor_type_lowercase = product.metafields.custom.processor.value | downcase -%}
+				                        {% assign variant = product.selected_or_first_available_variant %}
+				                        {% if product.type == b_collection.title and variant.available and product_processor_type_lowercase == processor_type_lowercase or product_processor_type_lowercase == blank %}
+				                          <div
+				                            class="section-configurator__custom-select__option"
+				                            {% if b_collection.title == "Motherboard" %}
+				                              data-ssd="{{ product.metafields.custom.ssd_slots }}"
+				                              data-ram="{{ product.metafields.custom.ram_slots }}"
+				                            {% endif %}
+				                            data-price="{{ variant.price | money_without_currency }}"
+				                            data-variant-id="{{ variant.id }}"
+				                          >
+				                            {{ product.title }}
+				                          </div>
+				                        {% endif %}
+				                      {% endfor %}
+
+
+				                    </div>
+				                  </div>
+				                
+				                  <p class="error-message error-message--hidden">Not available with the chosen <span></span></p>
+				                </div>
+				                <div class="section-configurator__form-check form-check--hidden">
+				                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+				                    <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
+				                  </svg>
+				                </div>
+				              </div>
+				            </div>
+				          </div>
+
+						{% endif %}          
+
+			{% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Inject product exclusionss -->
+<script id="product-exclusions" type="application/json">
+{
+  {%- assign exclusion_items = '' -%}
+  {%- assign separator = '' -%}
+  
+  {%- for product in collections.all.products -%}
+    {%- assign sku = product.variants.first.sku | strip -%}
+    {%- assign exclusions = product.metafields.custom.exclusions -%}
+
+    {%- if exclusions and sku != blank -%}
+      {%- assign exclusions_json = exclusions.value | json -%}
+      {%- assign title = product.title | strip | escape -%}
+      {%- assign json_item = '"' | append: sku | append: '": {"title": "' | append: title | append: '", "exclusions": ' | append: exclusions_json | append: '}' -%}
+      {%- assign exclusion_items = exclusion_items | append: separator | append: json_item -%}
+      {%- assign separator = ', ' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {{ exclusion_items }}
+}
+</script>
+
+<!-- Inject product multipliers -->
+<script id="product-multipliers" type="application/json">
+{
+  {%- assign product_items = '' -%}
+  {%- assign separator = '' -%}
+  
+  {%- for product in collections.all.products -%}
+    {%- assign multiplier = product.metafields.custom.config_multiplier.value | default: 1 -%}
+    {%- if product.title and multiplier -%}
+      {%- assign escaped_title = product.title | escape -%}
+      {%- assign product_json = '"' | append: escaped_title | append: '": ' | append: multiplier -%}
+      {%- assign product_items = product_items | append: separator | append: product_json -%}
+      {%- assign separator = ', ' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {{ product_items }}
+}
+</script>
+
+<!-- Listing available products -->
+<script type="application/json" id="available-variants">
+[
+  {%- assign variant_items = '' | split: ',' -%}
+  
+  {%- for product in collections.all.products -%}
+    {%- for variant in product.variants -%}
+      {%- assign variant_json = '{ "id": ' | append: variant.id | append: ', "available": ' | append: variant.available | append: ' }' -%}
+      {%- assign variant_items = variant_items | push: variant_json -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  
+  {{ variant_items | join: ', ' }}
+]
+</script>
+
+{{ 'configurator.min.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Configurator",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.related-products.settings.paragraph__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_finance_options",
+      "label": "Show Finance Options",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "finance_text",
+      "label": "Finance Text",
+      "info": "Make the price (£15.99) bold for it to be blue."
+    },
+    {
+      "type": "url",
+      "id": "finance_url",
+      "label": "Finance URL",
+      "info": "Leave empty to hide finance options"
+    },
+    {
+      "type": "image_picker",
+      "id": "configurator_logo",
+      "label": "Configurator Logo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "config_meta_block",
+      "name": "Config Meta Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "meta_text",
+          "label": "Meta Text"
+        },
+        {
+          "type": "select",
+          "id": "meta_icon",
+          "label": "Meta Icon",
+          "options": [
+            {
+              "value": "van",
+              "label": "Van"
+            },
+            {
+              "value": "headphones",
+              "label": "Headphones"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "padlock",
+              "label": "Padlock"
+            },
+          ]
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Configurator"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,184 @@
+{%- assign ss = section.settings -%}
+{{ 'section-quick-links-grid.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+	<section class="quick-links-grid {{ss.block-style}}" id="{{section.id}}">
+		
+		<div class="page-width">
+
+			{% if ss.title != blank %}
+				<h{{ss.heading_tag}} class="h{{ss.font_size}} block-title">{{ ss.title }}</h{{ss.heading_tag}}>
+			{% endif %}
+
+			<div class="blocks">
+				
+				{% for block in section.blocks %}
+
+					{% assign bs = block.settings %}
+
+					{% if bs.title != blank and bs.url != blank %}
+
+						<div class="block">
+							
+							<a href="{{bs.url}}" class="block--link" aria-label="{{ bs.title | escape }}">
+								<span>{{- bs.title -}}</span>
+								{% render 'icon-arrow-right' %}
+							</a>
+
+						</div>
+
+					{% endif %}
+
+				{% endfor %}
+
+			</div>
+
+		</div>
+
+	</section>
+
+	{% style %}
+
+		#{{section.id}} {
+			padding-top: {{ss.padding-top}}px;
+			padding-bottom: {{ss.padding-bottom}}px;
+		}
+
+		@media screen and (max-width: 750px) {
+
+			#{{section.id}} {
+				padding-top: {{ss.padding-top-m}}px;
+				padding-bottom: {{ss.padding-bottom-m}}px;
+			}
+
+		}
+
+	{% endstyle %}
+
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Grid links",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "range",
+            "id": "heading_tag",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Title heading tag",
+            "info": "Header tags, also known as heading tags, are used to separate headings and subheadings on a webpage. They rank in order of importance, from H1 to H6, with H1s usually being the title. Header tags improve the readability and SEO of a webpage.",
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "font_size",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "label": "Font size",
+            "info": "1 being the largest. 6 being the smallest.",
+            "default": 4
+        },
+        {
+            "type": "textarea",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "select",
+            "id": "block-style",
+            "options": [
+                { "value": "", "label": "2 cols"},
+                { "value": "column-one", "label": "1 col"},
+                { "value": "links-inline", "label": "Inline (wraps)"}
+            ],
+            "label": "Link width"
+        },
+        {
+            "type": "header",
+            "content": "Padding (desktop)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Padding (mobile)"
+        },
+		{
+            "type": "range",
+            "id": "padding-top-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding-bottom-m",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "label": "Padding bottom-m",
+            "default": 0
+        }
+        
+    ],
+
+    "blocks": [
+     
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title",
+                    "default": "Link title"
+                },
+                {
+                    "type": "url",
+                    "id": "url",
+                    "label": "URL"
+                }
+
+            ]
+
+        }
+
+    ],
+
+    "presets" : [
+        {
+            "name": "Grid links"
+        }
+    ]
+
+  }
+{% endschema %}

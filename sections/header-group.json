@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "nav": "main-menu",
+        "secondary_nav": "secondary-nav"
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_NDf8cA": {
+          "type": "announcement",
+          "settings": {
+            "text": "Customer Service",
+            "link": "",
+            "icon": "shopify://shop_images/icon-cs.png"
+          }
+        },
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Fast Free Shipping",
+            "link": "",
+            "icon": "shopify://shop_images/icon-delivery.png"
+          }
+        },
+        "announcement_LkFhjP": {
+          "type": "announcement",
+          "settings": {
+            "text": "Flexible Checkout Options",
+            "link": "",
+            "icon": "shopify://shop_images/icon-bnpl.png"
+          }
+        },
+        "announcement_F7XzLc": {
+          "type": "announcement",
+          "settings": {
+            "text": "Secure Payments",
+            "link": "",
+            "icon": "shopify://shop_images/icon-secure.png"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_NDf8cA",
+        "announcement-bar-0",
+        "announcement_LkFhjP",
+        "announcement_F7XzLc"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "announcement-bar"
+  ]
+}

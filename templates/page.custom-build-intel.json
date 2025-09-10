@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "disable_content": true,
+        "font_size": 3,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "configurator_jVEjKQ": {
+      "type": "configurator",
+      "blocks": {
+        "collection_Ex8VJb": {
+          "type": "collection",
+          "settings": {
+            "collection": "processor"
+          }
+        },
+        "collection_KNP63n": {
+          "type": "collection",
+          "settings": {
+            "collection": "motherboard"
+          }
+        },
+        "collection_MmGdGT": {
+          "type": "collection",
+          "settings": {
+            "collection": "memory"
+          }
+        },
+        "collection_aBM7TT": {
+          "type": "collection",
+          "settings": {
+            "collection": "graphics-card"
+          }
+        },
+        "collection_NTVdKm": {
+          "type": "collection",
+          "settings": {
+            "collection": "graphics-card-support-bracket"
+          }
+        },
+        "collection_jPhzhT": {
+          "type": "collection",
+          "settings": {
+            "collection": "storage"
+          }
+        },
+        "collection_eDyhjb": {
+          "type": "collection",
+          "settings": {
+            "collection": "power-supply"
+          }
+        },
+        "collection_pmJWP7": {
+          "type": "collection",
+          "settings": {
+            "collection": "processor-cooling"
+          }
+        },
+        "collection_NALnjK": {
+          "type": "collection",
+          "settings": {
+            "collection": "case-fans"
+          }
+        },
+        "collection_gghcGa": {
+          "type": "collection",
+          "settings": {
+            "collection": "networking"
+          }
+        },
+        "collection_yypY7D": {
+          "type": "collection",
+          "settings": {
+            "collection": "operating-system"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Ex8VJb",
+        "collection_KNP63n",
+        "collection_MmGdGT",
+        "collection_aBM7TT",
+        "collection_NTVdKm",
+        "collection_jPhzhT",
+        "collection_eDyhjb",
+        "collection_pmJWP7",
+        "collection_NALnjK",
+        "collection_gghcGa",
+        "collection_yypY7D"
+      ],
+      "settings": {
+        "show_finance_options": false,
+        "finance_text": "<p>Spread the cost of your build from <strong>£15.06 </strong>per month</p>",
+        "finance_url": "shopify://pages/payment-and-security-policy",
+        "configurator_logo": "shopify://shop_images/intel_90d7b31d-8388-4df4-9825-132feca5aecc.png"
+      }
+    },
+    "image_banner_rwg3TU": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_BCYcN8": {
+          "type": "heading",
+          "settings": {
+            "heading_tag": 4,
+            "font_size": 3,
+            "title": "YOUR SYSTEM. YOUR WAY."
+          }
+        },
+        "richtext_QJXxkG": {
+          "type": "richtext",
+          "settings": {
+            "richtext": "<p>Choose your platform to customise a KryoShift PC that’s performance-tuned, compatibility-checked, and built for serious play.</p>"
+          }
+        },
+        "btn_jTqDkn": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/intel-button_2.png",
+            "label": "",
+            "url": "shopify://pages/intel-custom-build"
+          }
+        },
+        "btn_haBPwc": {
+          "type": "btn",
+          "settings": {
+            "image": "shopify://shop_images/amd_a202e8b4-ad56-48f8-b748-a9f0d4e996ae.png",
+            "label": "",
+            "url": "shopify://pages/amd-custom-build"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BCYcN8",
+        "richtext_QJXxkG",
+        "btn_jTqDkn",
+        "btn_haBPwc"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/intel-amd-background.jpg",
+        "color": "#ffffff",
+        "text-color": "#0f1016",
+        "enable_corner": true,
+        "padding-top": 200,
+        "padding-bottom": 200,
+        "padding-top-m": 40,
+        "padding-bottom-m": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "configurator_jVEjKQ",
+    "image_banner_rwg3TU"
+  ]
+}

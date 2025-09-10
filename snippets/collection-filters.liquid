@@ -1,0 +1,124 @@
+{%- assign filters_to_show = ss.filters_to_show | plus: 1 -%}
+
+<form class="filter-form" id="collection-filter-form">
+
+	<div class="head">
+		<span>
+			{% render 'icon-filter' %}
+			Filter
+		</span>
+		<a href="#" class="close-icon j-filter-toggle" data-filter-drawer></a>
+	</div>
+
+	  {%- for filter in collection.filters -%}
+	    <details class="filter--group {% if forloop.index < filters_to_show or filter.active_values.size > 0 %}active{% endif %}" open data-filter="{{filter.label | handleize}}" data-active-value="{{filter.active_values.size}}">
+	      <summary class="filter-group-summary">
+	        <div class="filter--group-title">
+	          <span>{{ filter.label }} ({{filter.values.size}})</span>
+	        </div>
+	      </summary>
+
+	      <div class="filter-group-display">
+
+	        {%- case filter.type -%}
+	          {%- when 'boolean' or 'list' -%}
+	            <ul class="filter-group-display__list {% if filter.label == 'Colour' %}isColourList{% endif %}">
+	              {%- for filter_value in filter.values -%}
+	                
+	                <li class="filter-group-display__list-item {% if forloop.index < 6 %}active{% endif %}">
+	                  <input type="checkbox"
+	                    name="{{ filter_value.param_name }}"
+	                    value="{{ filter_value.value }}"
+	                    id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+	                    {% if filter_value.active -%}checked{%- endif %}
+	                    {% if filter_value.count == 0 and filter_value.active == false -%}disabled{%- endif %}>
+
+	                    <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}">{{ filter_value.label }} <sup class="filter_count">({{filter_value.count}})</sup></label>
+
+	                </li>
+
+	              {%- endfor -%}
+
+	            </ul>
+
+	            {% if filter.values.size > 5 %}
+	              	<div class="filter-group-display__list-more">
+	              		<a href="#" class="j-show-more-filters">View More ({{ filter.values.size | minus: 5 }})</a>
+	              	</div>
+	            {% endif %}
+
+	          {%- when 'price_range' -%}
+	            <div class="filter-group-display__price-range">
+	              <div class="filter-group-display__price-range-filter filter-group-display__price-range-from">
+
+	                <label for="Filter-{{ filter.min_value.param_name }}">Min ({{ 0 | money_without_trailing_zeros }})</label>
+
+	                <div class="input-flex">
+
+	                	<span>{{ cart.currency.symbol }}</span>
+
+		                <input name="{{ filter.min_value.param_name }}"
+		                  id="Filter-{{ filter.min_value.param_name }}"
+		                  class="preventChange"
+		                  {% if filter.min_value.value -%}
+		                    value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+		                  {%- endif %}
+		                  type="number"
+		                  placeholder="0"
+		                  min="0"
+		                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+		                >
+
+		            </div>
+
+	              </div>
+	              <div class="filter-group-display__price-range-filter filter-group-display__price-range-to">
+
+	                <label for="Filter-{{ filter.max_value.param_name }}">Max ({{ filter.range_max | money_without_trailing_zeros }})</label>
+
+	                <div class="input-flex">
+
+	                	<span>{{ cart.currency.symbol }}</span>
+
+		                <input name="{{ filter.max_value.param_name }}"
+		                  id="Filter-{{ filter.max_value.param_name }}"
+		                  class="preventChange"
+		                  {% if filter.max_value.value -%}
+		                    value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+		                  {%- endif %}
+		                  type="number"
+		                  placeholder="{{ filter.range_max | money_without_trailing_zeros | replace: ',', '' | remove: cart.currency.symbol }}"
+		                  min="0"
+		                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+		                >
+
+		            </div>
+
+	              </div>
+	            </div>
+
+	            <div class="filter-group-display__submit">
+	              <button type="submit" class="j-submit-filters">Update Price</button>
+	            </div>
+	        {%- endcase -%}
+
+
+	      </div>
+	    </details>
+	  {%- endfor -%}
+
+	  {% if collection.filters.size > filters_to_show %}
+
+	  <div class="btn-flex show-all-filters">
+	  	<a href="#" class="button" data-show-collection-filters>Show All Filters ({{collection.filters.size}}) +</a>
+	  </div>
+
+	  {% endif %}
+
+	  <a href="{{collection.url}}" class="clear-filters">Clear Filters</a>
+
+	<div class="apply-filters-device">
+		<button type="submit" class="button button--primary">Apply filters</button>
+	</div>
+
+</form>

@@ -1,0 +1,26 @@
+.section-image-only {
+
+	width: 100%;
+
+	img {
+
+		display: block;
+		width: 100%;
+		height: unset;
+
+		@media screen and (max-width: 750px) {
+			display: none;
+		}
+
+		&.mobile {
+
+			display: none;
+			@media screen and (max-width: 750px) {
+				display: block;
+			}
+
+		}
+
+	}
+
+}

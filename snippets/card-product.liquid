@@ -1,0 +1,53 @@
+{%- assign pm = product.metafields -%}
+
+<div aria-label="{{ product.title | escape }}" class="product-card-grid is-collection">
+
+	<a href="{{ product.url }}" class="media-container">
+		{%- if pm.brand.logo != blank -%}
+			{% render 'image', image: pm.brand.logo.value.logo.value, class: 'brand-logo' %}
+		{%- endif -%}
+		{% if product.featured_image != blank %}
+			{% render 'image', image: product.featured_image, class: 'featured-image' %}
+		{% endif %}
+	</a>
+
+	<div class="meta">
+
+		<div class="meta-start">
+		
+			<div class="p-title">
+				<a href="{{ product.url }}">{{ product.title }}</a>
+			</div>
+
+			{%- if pm.usp.list != blank -%}
+				<div class="usp-list">
+
+					{%- if pm.usp.list != blank -%}
+						{% for value in pm.usp.list.value %}
+							<p>{{ value | newline_to_br | replace: '<br />', '</p><p>' }}</p>
+						{% endfor %}
+					{%- endif -%}
+
+				</div>
+			{%- endif -%}
+
+			<div class="p-price">
+				{% if product.price_varies %}
+					<span>from</span>
+				{% endif %}
+				<div class="price">{{ product.price_min | money_without_trailing_zeros }}</div>
+				<span>inc. vat</span>
+			</div>
+			
+		</div>
+
+		<div class="btn-flex">
+			<a href="{{ product.url }}" class="button">View Product</a>
+			{% if product.available and product.variants.size == 1 %}
+				<a href="#" class="button add-to-bag" data-add-to-cart data-vid="{{ product.first_available_variant.id }}" data-qty="1">Add to Basket</a>
+			{% endif %}
+		</div>
+
+	</div>
+
+</div>

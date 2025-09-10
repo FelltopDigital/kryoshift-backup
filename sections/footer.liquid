@@ -1,0 +1,294 @@
+{% assign ss = section.settings %}
+
+<footer class="site-footer">
+	
+	<div class="page-width">
+		
+		<div class="flex">
+			
+			<div class="logo-container">
+				{% if ss.image != blank %}
+					{% render 'image', image: ss.image %}
+				{% endif %}
+				{% if ss.desc != blank %}
+					<p>{{ss.desc}}</p>
+				{% endif %}
+			</div>
+
+			<div class="nav">
+
+				<div class="nav-groups">
+
+					{% if ss.nav != blank %}
+						<div class="nav-col">
+							{% if ss.nav-title != blank %}
+								<p class="title">{{ ss.nav-title }}</p>
+							{% endif %}
+							<nav>
+								<ul>
+									{% for link in linklists[ss.nav].links %}
+										<li>
+											<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+										</li>
+									{% endfor %}
+								</ul>
+							</nav>
+						</div>
+					{% endif %}
+
+					{% if ss.nav2 != blank %}
+						<div class="nav-col">
+							{% if ss.nav-title2 != blank %}
+								<p class="title">{{ ss.nav-title2 }}</p>
+							{% endif %}
+							<nav>
+								<ul>
+									{% for link in linklists[ss.nav2].links %}
+										<li>
+											<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+										</li>
+									{% endfor %}
+								</ul>
+							</nav>
+						</div>
+					{% endif %}
+
+					{% if ss.nav3 != blank %}
+						<div class="nav-col">
+							{% if ss.nav-title3 != blank %}
+								<p class="title">{{ ss.nav-title3 }}</p>
+							{% endif %}
+							<nav>
+								<ul>
+									{% for link in linklists[ss.nav3].links %}
+										<li>
+											<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+										</li>
+									{% endfor %}
+								</ul>
+							</nav>
+						</div>
+					{% endif %}
+
+				</div>
+
+
+				<div class="contact-info">
+					{% if ss.email != blank %}
+						<a href="mailto:{{ss.email}}">{{ss.email}}</a>
+					{% endif %}
+					{% if ss.tel != blank %}
+						<a href="tel:{{ss.tel}}">{{ss.tel}}</a>
+					{% endif %}
+
+					{% if ss.enable_hours %}
+						{% assign current_day = "now" | date: "%A" %}
+						{% assign current_hour = "now" | date: "%H" | plus: 0 %}
+
+						{% if current_day == 'Sunday' %}
+							<p class="hours error">Closed</p>
+						{% else %}
+							{% if current_hour >= 9 and current_hour < 17 %}
+								<p class="hours">Open Now</p>
+							{% else %}
+								<p class="hours error">Closed</p>
+							{% endif %}
+						{% endif %} 
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="newsletter">
+
+				{% if ss.enable_newsletter %}
+
+					<div class="nl-container">
+					
+						{% if ss.nl-title != blank %}
+							<p class="title h6">{{ ss.nl-title }}</p>
+						{% endif %}
+
+						{% form 'customer' %}
+							{%- if form.posted_successfully? -%}
+
+							{%- else -%}
+								<input type="email" name="contact[email]" placeholder="Enter Your Email" required/>
+								<button type="submit"></button>
+								{%- if form.errors contains 'email' -%}
+									<p class="error">{{ form.errors.messages['email'] }}</p>
+								{%- endif -%}
+							{%- endif -%}
+						{% endform %}
+
+					</div>
+
+					<div class="socials">
+						{% render 'social-icons' %}
+					</div>
+
+				{% endif %}
+
+			</div>
+
+
+		</div>
+
+	</div>
+
+	<div class="copyright-flex">
+
+		<div class="page-width">
+
+			<div class="cf">
+			
+				{% if ss.copyright != blank or ss.legal-nav != blank %}
+					<nav>
+						<ul>
+							{% if ss.copyright != blank %}
+								<li>{{ss.copyright}}</li>
+							{% endif %}
+							{% if ss.legal-nav != blank %}
+								{% for link in linklists[ss.legal-nav].links %}
+									<li>
+										<a href="{{ link.url }}" {% if link.url contains 'https' %}target="_blank"{% endif %}>{{ link.title }}</a>
+									</li>
+								{% endfor %}
+							{% endif %}
+						</ul>
+					</nav>
+				{% endif %}
+			
+				{% if ss.enable_icons %}
+
+					<div class="payment-icons">
+						{% for type in shop.enabled_payment_types %}
+							{{ type | payment_type_svg_tag }}
+						{% endfor %}
+					</div>
+
+				{% endif %}
+
+			</div>
+
+		</div>
+
+	</div>
+
+</footer>
+
+{% schema %}
+  {
+    "name": "Footer",
+
+    "settings": [
+
+        {
+			"type": "paragraph",
+			"content": "NOTE: When updating this page the customiser will break temporarily until you save the changes. This is due to the use of third party scripts and the page needing to reload before new data has been rendered. No customers will see this."
+		},
+		{
+            "type": "header",
+            "content": "Logo column"
+        },
+		{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Logo",
+            "info": "Recommended size: 200x"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "desc",
+            "label": "Description"
+        },
+        {
+            "type": "header",
+            "content": "Nav column"
+        },
+        {
+            "type": "link_list",
+            "id": "nav",
+            "label": "Nav"
+        },
+        {
+            "type": "text",
+            "id": "nav-title",
+            "label": "Nav title"
+        },
+        {
+            "type": "link_list",
+            "id": "nav2",
+            "label": "Nav 2"
+        },
+        {
+            "type": "text",
+            "id": "nav-title2",
+            "label": "Nav title 2"
+        },
+        {
+            "type": "link_list",
+            "id": "nav3",
+            "label": "Nav 3"
+        },
+        {
+            "type": "text",
+            "id": "nav-title3",
+            "label": "Nav title 3"
+        },
+        {
+            "type": "text",
+            "id": "email",
+            "label": "Contact email"
+        },
+        {
+            "type": "text",
+            "id": "tel",
+            "label": "Contact number"
+        },
+        {
+			"type": "checkbox",
+			"id": "enable_hours",
+			"default": true,
+			"label": "Enable opening hours",
+			"info": "Defaulted to Mon-Sat: 9-5, Sunday closed."
+		},
+		{
+            "type": "header",
+            "content": "Newsletter"
+        },
+       	{
+            "type": "text",
+            "id": "nl-title",
+            "label": "Title"
+        },
+        {
+			"type": "checkbox",
+			"id": "enable_newsletter",
+			"default": true,
+			"label": "Enable newsletter"
+		},
+		{
+            "type": "header",
+            "content": "Legal"
+        },
+        {
+            "type": "text",
+            "id": "copyright",
+            "label": "Copyright text"
+        },
+        {
+            "type": "link_list",
+            "id": "legal-nav",
+            "label": "Navigation"
+        },
+        {
+			"type": "checkbox",
+			"id": "enable_icons",
+			"default": true,
+			"label": "Enable payment icons"
+		}
+        
+    ]
+
+  }
+{% endschema %}
